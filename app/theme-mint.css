@@ -1,0 +1,104 @@
+/* Tanukio mint theme (December 2026). Matches the app's green look and the v2 Google Play screenshots. */
+:root {
+  --ink: #14302a;
+  --green: #0f6b52;
+  --green-dark: #12352b;
+  --mint: #dff0e6;
+  --paper: #f7fbf8;
+  --muted: #5d6f66;
+  --line: #d9e6de;
+  --serif: 'Inter', 'DM Sans', Arial, sans-serif;
+  --sans: 'Inter', 'DM Sans', Arial, sans-serif;
+}
+body { background: var(--paper); color: var(--ink); }
+.announcement { background: var(--green-dark); color: #e6f4ec; }
+.announcement-dot { background: #8fdcb2; }
+.site-header { background: var(--paper); }
+.brand-dot { color: var(--green); }
+.button-dark { background: var(--green); color: #fff; }
+.button-dark:hover { background: #128062; }
+
+/* Headlines like the store screenshots: heavy sans, accent words in green */
+.hero h1, h2, .feature-card h3 { font-family: var(--sans); font-weight: 800; letter-spacing: -.045em; }
+.hero h1 em, h2 em { font-style: normal; font-weight: 800; color: var(--green); }
+.hero { background: linear-gradient(180deg, #f7fbf8 0%, #eef8f2 55%, #cfeedd 100%); }
+.hero h1 { font-size: clamp(54px, 6vw, 88px); line-height: 1; }
+.eyebrow { color: #3e6b58; }
+.eyebrow-icon { background: #d8eee1; color: var(--green); }
+.hero-lead { color: var(--muted); }
+.hero-lead strong { color: var(--ink); }
+.hero-note { color: #4d6559; }
+.hero-note span { color: var(--green); }
+.mascot-halo { background: radial-gradient(circle at 45% 35%, #c4ead5, #a9ddc2 70%); }
+.hero-orbit { border-color: #9fd0b5; }
+.hero-stamp { background: rgba(247, 251, 248, .9); border-color: #9fd0b5; }
+.hero-stamp strong { font-family: var(--sans); font-weight: 800; letter-spacing: -.03em; }
+.hero-stamp i, .hero-star, .star-one { color: var(--green); }
+.receipt-icon { background: #dff0e6; color: var(--green); }
+.hero-bottom { border-color: #bfe0cd; color: #557063; }
+.hero-bottom a span { color: var(--green); }
+
+/* Big Google Play button */
+.play-button { min-height: 66px; padding: 12px 28px 12px 22px; border-radius: 14px; box-shadow: 0 10px 24px rgba(15, 107, 82, .28); }
+.play-button svg { width: 28px; height: 28px; }
+.play-button small { font-size: 9px; }
+.play-button b { font-size: 19px; letter-spacing: -.01em; }
+
+/* Screenshot gallery */
+.gallery { background: #ffffff; }
+.gallery .section-heading { margin-bottom: 40px; }
+.shots { list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.shots li { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(20, 48, 42, .10); background: #eef8f2; }
+.gallery-cta { margin-top: 38px; display: flex; justify-content: center; }
+
+/* Features */
+.intro { background: var(--paper); }
+.feature-grid.six { grid-template-columns: repeat(3, 1fr); }
+.feature-grid.six .feature-card { min-height: 0; }
+.feature-card { border: 1px solid var(--line); background: #fff; }
+.card-scan, .card-plan, .card-reserve { background: #e6f4ec; }
+.card-budget, .card-warranty, .card-home { background: #fff; }
+.feature-card h3 { font-size: 30px; }
+.feature-card p { color: var(--muted); max-width: none; }
+.feature-number, .kicker { color: #4f7865; }
+.kicker span { color: var(--green); border-color: #b9dcc8; }
+.card-tag { border-color: #c4dccd; }
+.feature-emoji { margin-top: 22px; width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; font-size: 30px; background: #d3ecdd; transform: rotate(-6deg); }
+
+/* Story, privacy, FAQ, final CTA */
+.story { background: #eef8f2; }
+.story-art { background: #cfeedd; }
+.story-circle { border-color: #9fd0b5; }
+.step > span { font-family: var(--sans); font-weight: 800; color: var(--green); }
+.privacy { background: var(--green-dark); }
+.privacy h2 em { color: #8fdcb2; }
+.privacy-tiles > div { background: #1b4a3c; border-color: #2c5d4d; }
+.faq { background: #fff; }
+.faq summary span { color: var(--green); }
+.final-cta { background: linear-gradient(180deg, #dff0e6, #bfe6d0); }
+.final-copy h2 { font-size: clamp(42px, 5vw, 64px); }
+footer { background: var(--paper); }
+
+/* Sticky install bar on phones (most visitors come from Instagram) */
+.sticky-cta { display: none; }
+@media (max-width: 900px) {
+  .shots { grid-template-columns: repeat(8, 62%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-right: -24px; padding-right: 24px; -webkit-overflow-scrolling: touch; }
+  .shots li { scroll-snap-align: start; }
+  .feature-grid.six { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 650px) {
+  .shots { grid-template-columns: repeat(8, 72%); margin-right: -20px; padding-right: 20px; }
+  .feature-grid.six { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(50px, 13vw, 70px); }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .play-button { width: 100%; justify-content: center; }
+  .sticky-cta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 14px; background: rgba(18, 53, 43, .96); color: #fff; border-radius: 16px; box-shadow: 0 12px 30px rgba(0, 0, 0, .25); transform: translateY(140%); transition: transform .25s; }
+  .sticky-cta.show { transform: none; }
+  .sticky-cta img { width: 36px; height: 36px; border-radius: 10px; }
+  .sticky-cta div { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.25; }
+  .sticky-cta div b { display: block; font-size: 14px; }
+  .sticky-cta a { background: #8fdcb2; color: #0e2a21; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 16px; border-radius: 11px; white-space: nowrap; }
+  footer { padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
