@@ -3,14 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  (function () {
+    var langs = ["sk", "cs", "de", "es", "fr", "hu", "it", "pl", "tr"];
+    var pick = null;
+    try { pick = localStorage.getItem('tanukio_lang'); } catch (e) {}
+    if (!pick) {
+      var prefs = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < prefs.length && !pick; i++) {
+        var l = String(prefs[i]).toLowerCase().split('-')[0];
+        if (l === 'en') pick = 'en';
+        else if (langs.indexOf(l) >= 0) pick = l;
+      }
+    }
+    if (pick && pick !== 'en' && langs.indexOf(pick) >= 0) {
+      location.replace(pick + '/' + location.search + location.hash);
+    }
+  })();
+  </script>
   <meta name="description" content="Tanukio is an Android app for receipts, expenses, income and monthly budgets. Snap a receipt, plan your month, build a safety net. No account needed.">
   <meta name="theme-color" content="#fbf8f2">
   <link rel="canonical" href="https://radobelan-rgb.github.io/tanukio-privacy/app/">
+  <link rel="alternate" hreflang="en" href="https://radobelan-rgb.github.io/tanukio-privacy/app/">
+  <link rel="alternate" hreflang="sk" href="https://radobelan-rgb.github.io/tanukio-privacy/app/sk/">
+  <link rel="alternate" hreflang="cs" href="https://radobelan-rgb.github.io/tanukio-privacy/app/cs/">
+  <link rel="alternate" hreflang="de" href="https://radobelan-rgb.github.io/tanukio-privacy/app/de/">
+  <link rel="alternate" hreflang="es" href="https://radobelan-rgb.github.io/tanukio-privacy/app/es/">
+  <link rel="alternate" hreflang="fr" href="https://radobelan-rgb.github.io/tanukio-privacy/app/fr/">
+  <link rel="alternate" hreflang="hu" href="https://radobelan-rgb.github.io/tanukio-privacy/app/hu/">
+  <link rel="alternate" hreflang="it" href="https://radobelan-rgb.github.io/tanukio-privacy/app/it/">
+  <link rel="alternate" hreflang="pl" href="https://radobelan-rgb.github.io/tanukio-privacy/app/pl/">
+  <link rel="alternate" hreflang="tr" href="https://radobelan-rgb.github.io/tanukio-privacy/app/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://radobelan-rgb.github.io/tanukio-privacy/app/">
   <meta property="og:url" content="https://radobelan-rgb.github.io/tanukio-privacy/app/">
   <meta property="og:image" content="https://radobelan-rgb.github.io/tanukio-privacy/app/assets/og-feature.png">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="500">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Tanukio: Budget &amp; Receipts">
   <meta property="og:description" content="Snap receipts. Plan your month. Private by design, no account needed.">
   <meta name="twitter:card" content="summary_large_image">
@@ -61,14 +91,14 @@
       <div class="container">
         <div class="section-heading"><div><span class="kicker"><span>01</span> A LOOK INSIDE</span><h2>Everything important.<br><em>All in one place.</em></h2></div><p>Real screens from Tanukio 1.2. Swipe through to see your day, receipts, history, insights, budget and documents.</p></div>
         <ul class="shots">
-          <li><figure class="phone"><img src="shots/01-dnes.webp" width="540" height="960" alt="See what you can still spend. Today shows what you can still spend this month and per day, and what needs a look." loading="lazy"></figure><h3>See what you can still spend</h3><p>Today shows what you can still spend this month and per day, and what needs a look.</p></li>
-          <li><figure class="phone"><img src="shots/02-pridat.webp" width="540" height="960" alt="Add anything in seconds. Scan a receipt, type an expense, add income, import a PDF invoice or put money aside." loading="lazy"></figure><h3>Add anything in seconds</h3><p>Scan a receipt, type an expense, add income, import a PDF invoice or put money aside.</p></li>
-          <li><figure class="phone"><img src="shots/03-blocek.webp" width="540" height="960" alt="Snap a receipt. Done.. Tanukio fills in the shop, amount and category from the photo. You check and save." loading="lazy"></figure><h3>Snap a receipt. Done.</h3><p>Tanukio fills in the shop, amount and category from the photo. You check and save.</p></li>
-          <li><figure class="phone"><img src="shots/04-historia.webp" width="540" height="960" alt="Every euro, sorted. History by day with filters for needs, wants and income." loading="lazy"></figure><h3>Every euro, sorted</h3><p>History by day with filters for needs, wants and income.</p></li>
-          <li><figure class="phone"><img src="shots/05-prehlady.webp" width="540" height="960" alt="Spot where it goes. Insights compare expenses with income and show where the money went." loading="lazy"></figure><h3>Spot where it goes</h3><p>Insights compare expenses with income and show where the money went.</p></li>
-          <li><figure class="phone"><img src="shots/06-rozpocet.webp" width="540" height="960" alt="Plan your month. A 50/30/20 plan, set-aside goal and recurring payments in one budget." loading="lazy"></figure><h3>Plan your month</h3><p>A 50/30/20 plan, set-aside goal and recurring payments in one budget.</p></li>
-          <li><figure class="phone"><img src="shots/07-doklady.webp" width="540" height="960" alt="Keep every document. Receipts, invoices, warranties and return deadlines in one place." loading="lazy"></figure><h3>Keep every document</h3><p>Receipts, invoices, warranties and return deadlines in one place.</p></li>
-          <li><figure class="phone"><img src="shots/08-nastavenia.webp" width="540" height="960" alt="Private by design. App lock, automatic backups and privacy settings. Nothing is sent." loading="lazy"></figure><h3>Private by design</h3><p>App lock, automatic backups and privacy settings. Nothing is sent.</p></li>
+          <li><figure class="phone"><img src="shots/en/01-dnes.webp" width="540" height="960" alt="Tanukio screen: See what you can still spend" loading="lazy"></figure><h3>See what you can still spend</h3><p>Today shows what you can still spend this month and per day, and what needs a look.</p></li>
+          <li><figure class="phone"><img src="shots/en/02-pridat.webp" width="540" height="960" alt="Tanukio screen: Add anything in seconds" loading="lazy"></figure><h3>Add anything in seconds</h3><p>Scan a receipt, type an expense, add income, import a PDF invoice or put money aside.</p></li>
+          <li><figure class="phone"><img src="shots/en/03-blocek.webp" width="540" height="960" alt="Tanukio screen: Snap a receipt. Done." loading="lazy"></figure><h3>Snap a receipt. Done.</h3><p>Tanukio fills in the shop, amount and category from the photo. You check and save.</p></li>
+          <li><figure class="phone"><img src="shots/en/04-historia.webp" width="540" height="960" alt="Tanukio screen: Every euro, sorted" loading="lazy"></figure><h3>Every euro, sorted</h3><p>History by day with filters for needs, wants and income.</p></li>
+          <li><figure class="phone"><img src="shots/en/05-prehlady.webp" width="540" height="960" alt="Tanukio screen: Spot where it goes" loading="lazy"></figure><h3>Spot where it goes</h3><p>Insights compare expenses with income and show where the money went.</p></li>
+          <li><figure class="phone"><img src="shots/en/06-rozpocet.webp" width="540" height="960" alt="Tanukio screen: Plan your month" loading="lazy"></figure><h3>Plan your month</h3><p>A 50/30/20 plan, set-aside goal and recurring payments in one budget.</p></li>
+          <li><figure class="phone"><img src="shots/en/07-doklady.webp" width="540" height="960" alt="Tanukio screen: Keep every document" loading="lazy"></figure><h3>Keep every document</h3><p>Receipts, invoices, warranties and return deadlines in one place.</p></li>
+          <li><figure class="phone"><img src="shots/en/08-nastavenia.webp" width="540" height="960" alt="Tanukio screen: Private by design" loading="lazy"></figure><h3>Private by design</h3><p>App lock, automatic backups and privacy settings. Nothing is sent.</p></li>
         </ul>
         <div class="gallery-cta"><a class="button button-dark button-large play-button js-play" href="https://play.google.com/store/apps/details?id=com.tanukio.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5 15 12 4.5 20.5V3.5Zm11.8 7.4 2.9-1.8c.9-.6 1.6-.2 1.6.9v4c0 1.1-.7 1.5-1.6.9l-2.9-1.8L17.7 12l-1.4-1.1ZM6.1 2.8l9 7.3 2.4-1.5-10-5.7c-.5-.3-1-.3-1.4-.1Zm0 18.4c.4.2.9.2 1.4-.1l10-5.7-2.4-1.5-9 7.3Z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
       </div>
@@ -111,7 +141,9 @@
 
   <div class="sticky-cta" id="sticky-cta" aria-hidden="true"><div><img src="assets/icon-128.png" alt=""><span><b>Tanukio</b>Free on Google Play</span></div><a class="js-play" href="https://play.google.com/store/apps/details?id=com.tanukio.app" tabindex="-1">Install</a></div>
 
-  <footer><div class="container footer-top"><a class="brand" href="#top"><img src="assets/icon-128.png" alt="" width="42" height="42"><span>tanukio<span class="brand-dot">.</span></span></a><p>A little companion for<br>everyday finances.</p><div class="footer-links"><a href="#screens">Screens</a><a href="https://radobelan-rgb.github.io/tanukio-privacy/">Privacy policy</a><a href="https://www.instagram.com/tanukioofficial/">Instagram</a><a href="mailto:support.tanukio@gmail.com">Contact</a></div></div><div class="container footer-bottom"><span>© 2026 Tanukio</span><span>MADE FOR EVERYDAY LIFE <span aria-hidden="true">✳</span></span></div></footer>
+  <footer><div class="container footer-top"><a class="brand" href="#top"><img src="assets/icon-128.png" alt="" width="42" height="42"><span>tanukio<span class="brand-dot">.</span></span></a><p>A little companion for<br>everyday finances.</p><div class="footer-links"><a href="#screens">Screens</a><a href="https://radobelan-rgb.github.io/tanukio-privacy/">Privacy policy</a><a href="https://www.instagram.com/tanukioofficial/">Instagram</a><a href="mailto:support.tanukio@gmail.com">Contact</a></div></div>
+    <nav class="container lang-switch" aria-label="Language"><span aria-hidden="true">🌐</span><a href="" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="sk/" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="cs/" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></nav>
+    <div class="container footer-bottom"><span>© 2026 Tanukio</span><span>MADE FOR EVERYDAY LIFE <span aria-hidden="true">✳</span></span></div></footer>
 
   <script src="play-link.js"></script>
 </body>

@@ -47,3 +47,11 @@
     }).observe(first);
   }
 })();
+
+// Remember a language picked in the footer, so /app/ stops redirecting to the phone's language.
+document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    try { localStorage.setItem('tanukio_lang', a.getAttribute('data-lang')); } catch (e) {}
+    a.href = a.href.split('?')[0].split('#')[0] + location.search;
+  });
+});

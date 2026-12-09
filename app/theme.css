@@ -105,3 +105,9 @@ footer { background: var(--paper); }
   footer { padding-bottom: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
+
+/* Language switcher in the footer */
+.lang-switch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-top:18px;padding-bottom:18px;border-top:1px solid var(--line,#e4ded2);font-size:14px}
+.lang-switch a{color:inherit;opacity:.72;text-decoration:none}
+.lang-switch a:hover{opacity:1;text-decoration:underline}
+.lang-switch a[aria-current]{opacity:1;font-weight:700}
