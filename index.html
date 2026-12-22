@@ -38,7 +38,7 @@ footer{border-top:1px solid var(--line);background:#f1ece2}footer div{max-width:
 <div class="legal-label">✳ &nbsp; Your data, your choice</div>
 <main id="legal-content">
 <h1>Tanukio Privacy Policy</h1>
-<p><strong>Last updated:</strong> 3 November 2026</p>
+<p><strong>Last updated:</strong> 22 December 2026</p>
 
 <p>Tanukio is a personal expense, receipt and warranty management application for Android. This policy explains what information Tanukio processes, what stays on your device, what may be sent to service providers, and what choices you have.</p>
 
@@ -53,6 +53,8 @@ footer{border-top:1px solid var(--line);background:#f1ece2}footer div{max-width:
 
 <h2>3. Optional payment-notification recognition</h2>
 <p>If you explicitly enable payment-notification recognition and grant Android notification access, Tanukio can read new notifications from supported banks, wallets and payment-like messages on your device in order to identify possible payments and prepare an expense suggestion for your review.</p>
+<p><strong>List of installed apps.</strong> So that you can choose which apps are your banks, Tanukio reads the names, icons and package names of the apps on your device that can be opened from the launcher and shows them to you as a list. The list is read only when you open it. Your choice of banks and wallets is saved only on your device and is not included in backups. The list of installed apps and your choice are never sent to us or to anyone else and are not used for analytics or advertising. Once you have chosen, Tanukio reads payments only from the apps you chose, from Google Wallet payments shown by Google Play services unless you left Google Wallet out, and from known bank and wallet apps you install later. If you skip the choice, Tanukio recognizes payment notifications automatically.</p>
+<p>Notifications that contain a one-time sign-in or payment code are ignored. If a notification about a completed payment also contains an approval code, the code is removed before the payment is read.</p>
 <p>The original bank or wallet notification text is processed locally. Tanukio does not store the raw notification text in the expense database or backups and does not automatically upload it. A recent payment-like notification that was not recognized may be kept temporarily in volatile memory so that you can choose to create a diagnostic report. Candidates older than approximately one hour are removed when another candidate is received or when the relevant settings screen is opened or resumed. Until that cleanup or until the app process ends, they may remain in memory longer.</p>
 <p>Tanukio may store privacy-reduced technical metadata about notification recognition locally, such as the source application, Android version, notification style and whether recognition succeeded. When optional usage analytics are enabled, only sanitized categorical diagnostic information may be sent to Firebase Analytics; raw notification text, amounts, balances, merchant names, card/account numbers and locations are not included.</p>
 
@@ -108,7 +110,7 @@ footer{border-top:1px solid var(--line);background:#f1ece2}footer div{max-width:
 <hr>
 
 <h1 lang="sk">Zásady ochrany súkromia Tanukio</h1>
-<p lang="sk"><strong>Posledná aktualizácia:</strong> 3. novembra 2026</p>
+<p lang="sk"><strong>Posledná aktualizácia:</strong> 22. decembra 2026</p>
 <p lang="sk">Tanukio je Android aplikácia na správu osobných výdavkov, bločkov a záruk. Základné údaje o výdavkoch, bločkoch, zárukách, kategóriách, rozpočtoch, poznámkach a nastaveniach sa ukladajú prednostne lokálne v zariadení. Tanukio nevyžaduje účet a neposkytuje vlastný cloudový účet.</p>
 <p lang="sk"><strong>Kontakt pre otázky o súkromí:</strong> <a href="mailto:support.tanukio@gmail.com">support.tanukio@gmail.com</a></p>
 
@@ -116,7 +118,10 @@ footer{border-top:1px solid var(--line);background:#f1ece2}footer div{max-width:
 <p lang="sk">Rozpoznávanie textu a skenovanie dokumentov je navrhnuté tak, aby prebiehalo v zariadení pomocou komponentov Google ML Kit. Obraz bločka alebo dokumentu a rozpoznávaný text sa kvôli samotnému rozpoznaniu neposielajú do Googlu. ML Kit a Google Play services však môžu spracovať obmedzené technické údaje o zariadení, aplikácii, inštalácii, používaní funkcií, výkone, chybách a verziách modelov/komponentov.</p>
 
 <h2 lang="sk">Voliteľné čítanie platobných upozornení</h2>
-<p lang="sk">Ak túto funkciu výslovne zapneš a udelíš Androidu prístup k upozorneniam, Tanukio môže čítať nové upozornenia podporovaných bánk, peňaženiek alebo správ podobných platbe, aby rozpoznalo možnú platbu. Pôvodný text sa spracuje lokálne, neukladá sa do databázy výdavkov ani záloh a automaticky sa neodosiela. Nerozpoznané upozornenie podobné platbe môže zostať dočasne iba v pamäti, aby si mohol dobrovoľne vytvoriť diagnostiku. Záznamy staršie ako približne hodina sa odstránia pri prijatí ďalšieho takého záznamu alebo pri otvorení či opätovnom zobrazení príslušnej obrazovky nastavení. Do tohto vyčistenia alebo ukončenia procesu aplikácie môžu v pamäti zostať aj dlhšie.</p>
+<p lang="sk">Ak túto funkciu výslovne zapneš a udelíš Androidu prístup k upozorneniam, Tanukio môže čítať nové upozornenia podporovaných bánk, peňaženiek alebo správ podobných platbe, aby rozpoznalo možnú platbu. Upozornenia s jednorazovým prihlasovacím alebo platobným kódom sa ignorujú; ak má kód v texte už dokončená platba, kód sa pred prečítaním platby odstráni. Pôvodný text sa spracuje lokálne, neukladá sa do databázy výdavkov ani záloh a automaticky sa neodosiela. Nerozpoznané upozornenie podobné platbe môže zostať dočasne iba v pamäti, aby si mohol dobrovoľne vytvoriť diagnostiku. Záznamy staršie ako približne hodina sa odstránia pri prijatí ďalšieho takého záznamu alebo pri otvorení či opätovnom zobrazení príslušnej obrazovky nastavení. Do tohto vyčistenia alebo ukončenia procesu aplikácie môžu v pamäti zostať aj dlhšie.</p>
+
+<h2 lang="sk">Zoznam nainštalovaných aplikácií</h2>
+<p lang="sk">Aby si si mohol vybrať, ktoré aplikácie sú tvoje banky, Tanukio prečíta názvy, ikony a názvy balíkov aplikácií v zariadení, ktoré sa dajú otvoriť zo zoznamu aplikácií, a zobrazí ti ich. Zoznam sa číta iba vtedy, keď ho otvoríš. Tvoj výber bánk a peňaženiek sa ukladá iba v zariadení a nie je súčasťou záloh. Zoznam aplikácií ani tvoj výber sa nikdy neposielajú nám ani nikomu inému a nepoužívajú sa na analytiku ani reklamu. Po výbere číta Tanukio platby iba z vybraných aplikácií, z platieb Google Wallet zobrazených službami Google Play, ak si Google Wallet nevynechal, a zo známych bánk a peňaženiek, ktoré nainštaluješ neskôr. Ak výber preskočíš, Tanukio rozpoznáva platobné upozornenia automaticky.</p>
 
 <h2 lang="sk">Voliteľná analytika</h2>
 <p lang="sk">Firebase Analytics je pri novej inštalácii predvolene vypnutý, kým ho používateľ nepovolí. Po povolení môže Tanukio odosielať udalosti o používaní aplikácie, vybrané nastavenia, jazyk, technické údaje, identifikátor inštancie aplikácie a voliteľnú vekovú skupinu. Google môže z údajov o pripojení odvodiť aj približnú polohu. Do analytiky sa zámerne neposiela text bločka, suma, obchodník, produkt, fotografia, PDF obsah, poznámka, prezývka ani pôvodný obsah platobného upozornenia. Reklamné a personalizačné signály sú v aktuálnom release nastavení vypnuté.</p>
