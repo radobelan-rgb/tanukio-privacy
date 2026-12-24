@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-campaign="print_your_life">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Print your life</title>
+<meta name="description" content="Six questions. One receipt for everything so far, and the change you have left.">
+<meta name="theme-color" content="#FFC629">
+<link rel="canonical" href="https://tanukio.app/life/">
+<link rel="icon" href="/assets/icon-128.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tanukio.app/life/">
+<meta property="og:title" content="Print your life">
+<meta property="og:description" content="Six questions. One receipt for everything so far, and the change you have left.">
+<meta property="og:image" content="https://tanukio.app/life/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="life.css">
+</head>
+<body data-stage="intro">
+<button class="mute" id="mute" aria-pressed="false" aria-label="Mute sound" hidden></button>
+
+<main id="counter">
+  <h1>Print<br>your life</h1>
+  <p class="say" id="say" aria-live="polite">Next, please.</p>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <section class="panel" id="panel">
+    <div class="intro">
+      <p>Yours is still printing. Six questions, one receipt for everything so far, and the change you have left.</p>
+      <button class="key go" id="start">Ring me up</button>
+      <p class="fine">Your answers never leave your phone.</p>
+    </div>
+    <form id="form" hidden novalidate></form>
+  </section>
+</main>
+
+<section id="printing" hidden aria-label="Printing your receipt">
+  <canvas id="peek" aria-hidden="true"></canvas>
+  <div class="feed"><div class="paper" id="feed"></div></div>
+  <div class="till">
+    <div class="slot"></div>
+    <output class="vfd" id="tally" aria-live="off"></output>
+    <button class="skip" id="skip">Tap to print faster</button>
+  </div>
+</section>
+
+<section id="done" hidden>
+  <h2 class="vh" id="doneh" tabindex="-1">Your receipt</h2>
+  <div class="paper torn" id="receipt"></div>
+
+  <div class="after">
+    <div class="sharebox">
+      <h2>Show someone</h2>
+      <div class="tabs" role="group" aria-label="Which picture to share" id="tabs">
+        <button data-card="bill" aria-pressed="true">The bill</button>
+        <button data-card="change" aria-pressed="false">The change</button>
+        <button data-card="full" aria-pressed="false">All of it</button>
+      </div>
+      <div class="card"><img id="card" alt=""></div>
+      <label class="hide"><input type="checkbox" id="hide"><span>Black out the money</span></label>
+      <button class="key go" id="share">Share this</button>
+      <p class="fine" id="sharemsg" role="status"></p>
+    </div>
+
+    <div class="callbox" id="callbox" hidden>
+      <h2 id="callh"></h2>
+      <p>It’s already paid for.</p>
+      <a class="key" id="callbtn" href="#"></a>
+    </div>
+
+    <div class="appbox">
+      <img src="/assets/icon-128.png" width="64" height="64" alt="">
+      <h2>That was the bill so far.</h2>
+      <p>Tanukio keeps track of the rest. Snap a receipt and see where the money goes. No account, no bank login.</p>
+      <a class="key go js-play" href="https://play.google.com/store/apps/details?id=com.tanukio.app"><small>Get it on</small> <b>Google Play</b></a>
+    </div>
+
+    <button class="again" id="again">Print another one</button>
+    <details>
+      <summary>How the maths works</summary>
+      <div id="maths"></div>
+    </details>
+    <p class="fine foot">Made by <a href="/">Tanukio</a> · <a href="/privacy/">Privacy</a></p>
+  </div>
+</section>
+
+<script src="tanuki.js"></script>
+<script src="life.js"></script>
+<script src="/play-link.js"></script>
+<script src="/ios.js"></script>
+</body>
+</html>

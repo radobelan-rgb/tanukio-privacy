@@ -10,7 +10,7 @@
   var clean = function (v, d) { return (v || d).replace(/[^\w.\-]/g, '').slice(0, 60) || d; };
   var source = clean(q.get('utm_source'), 'website');
   var medium = clean(q.get('utm_medium'), q.get('utm_source') ? 'social' : 'landing');
-  var campaign = clean(q.get('utm_campaign'), 'tanukio_web');
+  var campaign = clean(q.get('utm_campaign'), document.documentElement.dataset.campaign || 'tanukio_web');
   var referrer = 'utm_source=' + source + '&utm_medium=' + medium + '&utm_campaign=' + campaign;
   var web = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=' + encodeURIComponent(referrer);
   var intent = 'intent://details?id=' + PKG + '&referrer=' + encodeURIComponent(referrer) +
