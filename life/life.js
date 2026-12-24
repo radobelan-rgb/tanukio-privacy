@@ -12,26 +12,18 @@
 
   // ---------- prices and assumptions (shown to the visitor under "How the maths works") ----------
   const CUR = {
-    '€': { coffee: 3.5, shop: 60, take: 16, night: 45, cig: 0.45, sub: 11, parcel: 38, gym: 35, wedding: 16000, car: 12000, rent: 700, max: 3000 },
-    '£': { coffee: 3.6, shop: 55, take: 15, night: 45, cig: 0.8, sub: 10, parcel: 35, gym: 32, wedding: 20000, car: 11000, rent: 750, max: 3000 },
-    '$': { coffee: 5, shop: 85, take: 22, night: 60, cig: 0.45, sub: 13, parcel: 45, gym: 40, wedding: 30000, car: 20000, rent: 1100, max: 4500 },
+    '€': { i: 0, shop: 60, rent: 700, max: 3000 },
+    '£': { i: 1, shop: 55, rent: 750, max: 3000 },
+    '$': { i: 2, shop: 85, rent: 1100, max: 4500 },
   };
-  const COFFEE = [['None', 0], ['A few a week', 3 / 7], ['One a day', 1], ['Two a day', 2], ['Three a day', 3], ['I am coffee', 5]];
+  const COFFEE = [['None', 0], ['A few a week', 3 / 7], ['One a day', 1], ['Two a day', 2], ['Three a day', 3], ['It’s in my blood', 5]];
   const PHONE = [['2 hours', 2], ['3 hours', 3], ['4 hours', 4], ['5 hours', 5], ['6 hours', 6], ['8 or more', 8]];
   // Average years left at a given age, both sexes, rounded.
   const LEFT_EU = [[18, 64], [20, 62], [30, 52], [40, 42.5], [50, 33], [60, 24.5], [70, 16.5], [80, 9.5], [90, 4.5], [99, 2.5]];
   const LEFT_US = [[18, 61], [20, 59], [30, 50], [40, 41], [50, 32], [60, 23.5], [70, 16], [80, 9], [90, 4.5], [99, 2.5]];
-  const BILL = {
-    take: ['Takeaways', 'once a week', '3 times a week'], night: ['Nights out', 'twice a month', 'every weekend'],
-    parcel: ['Online shopping', 'once a month', 'every week'], sub: ['Subscriptions', '4 of them', '9 of them'],
-    cig: ['Cigarettes', '5 a day', '20 a day'], gym: ['Gym, unused', '1 year', '5 years'],
-    car: ['Cars', 'one so far', 'three so far'],
-    love: ['Love', 'once', 'more than once'], heart: ['Heartbreak', 'once', 'more than once'],
-    wedding: ['Weddings (mine)', 'one', 'two'],
-    kid: ['Kids', 'one', 'more than one'], pet: ['Pets', 'one', 'a few'],
-  };
+  const AISLES = globalThis.LIFE_ITEMS, OWN = 'Yours', DRINKS = { Coffee: ['coffee', 'coffees', [3.5, 3.6, 5]], Tea: ['tea', 'teas', [2.8, 2.8, 4]], Energy: ['energy drink', 'energy drinks', [2, 1.8, 3]], Cola: ['cola', 'colas', [2.2, 2, 2.5]] };
 
-  const fresh = () => ({ age: 30, cur: /^en-GB/i.test(lang) ? '£' : US ? '$' : '€', coffee: null, home: '', rent: null, since: null, phone: null, bill: {}, name: '' });
+  const fresh = () => ({ age: 30, cur: /^en-GB/i.test(lang) ? '£' : US ? '$' : '€', coffee: null, home: '', rent: null, since: null, phone: null, drink: 'Coffee', bill: {}, own: [], name: '' });
   let A = fresh(), step = 0, hideMoney = false;
 
   const num = (n) => Math.round(n).toLocaleString('en-US');
@@ -44,7 +36,14 @@
   const coffees = () => Math.round(since(16) * 365 * (A.coffee || 0));
   const phoneYears = () => since(12, YEAR - 2012) * (A.phone || 0) / 24;
   const homeYears = () => Math.max(1, A.age - A.since);
-  const adult = (cap) => Math.max(1, since(18, cap));
+
+  // One receipt line for an item from items.js; lv is 0 (some) or 1 (lots).
+  function line(q, lv) {
+    const base = { k: 'r', n: q.note[lv], w: 8 };
+    if (q.free) return Object.assign(base, { l: q.l[lv], r: q.r, m: q.r ? undefined : 0, free: true });
+    const i = CUR[A.cur].i, n = q.y ? Math.max(1, since(q.from, q.cap)) * q.y[lv] : q.f[lv], p = q.p2 ? q.p2[lv][i] : q.p[i];
+    return Object.assign(base, { l: q.l ? q.l[lv] : rows(n, ...q.u), m: n * p });
+  }
 
   // ---------- the receipt: one list of lines, used by the page and by the pictures ----------
   // k: kind, l: left, r: right (text), m: money amount, n: note, free: costs nothing, w: weight for the short picture
@@ -54,29 +53,25 @@
     const free = (l, n, w = 1, r) => items.push({ k: 'r', l, r, m: r ? undefined : 0, n, w, free: true });
     free('1 being born', 'Not your idea', 1);
     free(Math.min(18, A.age) + ' years of childhood', 'Someone else paid', 6);
-    if (coffees()) pay(rows(coffees(), 'coffee', 'coffees'), coffees() * P.coffee, A.coffee >= 5 ? 'Please see a doctor' : 'And still tired', 9);
+    const D = DRINKS[A.drink];
+    if (coffees()) pay(rows(coffees(), D[0], D[1]), coffees() * D[2][P.i], A.coffee >= 5 ? 'Please see a doctor' : 'And still tired', 7);
     if (A.home === 'pay' && homeYears()) {
       pay(rows(homeYears() * 12, 'month of home', 'months of home'), homeYears() * 12 * A.rent, 'Tap still drips', 9);
       pay(rows(homeYears() * 52, 'weekly shop', 'weekly shops'), homeYears() * 52 * P.shop, 'Went in for milk', 3);
     } else if (A.home === 'parents') {
       free("1 room at parents'", 'Tab still open', 8);
     }
-    if (B.car) pay(B.car > 1 ? '3 cars' : '1 car', P.car * (B.car > 1 ? 3 : 1), 'Smelled new for a week', 4);
-    if (B.take) { const n = adult(40) * 52 * (B.take > 1 ? 3 : 1); if (n) pay(num(n) + ' takeaways', n * P.take, '"Just this once"', 7); }
-    if (B.night) { const n = adult(20) * (B.night > 1 ? 52 : 24); if (n) pay(num(n) + ' nights out', n * P.night, 'Some of them remembered', 7); }
-    if (B.cig) { const n = adult(40) * 365 * (B.cig > 1 ? 20 : 5); if (n) pay(num(n) + ' cigarettes', n * P.cig, 'Each one the last', 7); }
-    if (B.sub) { const y = since(16, YEAR - 2014), n = B.sub > 1 ? 9 : 4; if (y) pay(n + ' subscriptions', y * 12 * n * P.sub, 'In use: 2', 6); }
-    if (B.parcel) { const n = since(16, YEAR - 2012) * (B.parcel > 1 ? 52 : 12); if (n) pay(num(n) + ' parcels', n * P.parcel, 'It was on sale', 6); }
-    if (B.gym) pay((B.gym > 1 ? 60 : 12) + ' months of gym', (B.gym > 1 ? 60 : 12) * P.gym, 'Used 4 times', 7);
-    if (B.wedding) pay(B.wedding > 1 ? '2 weddings' : '1 wedding', P.wedding * (B.wedding > 1 ? 1.5 : 1), B.wedding > 1 ? 'Second one half price' : 'Cake was dry', 6);
-    if (B.love) free(B.love > 1 ? 'Being in love, again' : '1 being in love', B.love > 1 ? 'Regular customer' : 'Not as advertised. Better', 8);
-    if (B.heart) free(B.heart > 1 ? 'Heartbreak, assorted' : '1 heartbreak', 'In instalments', 7, 'Still paying');
-    if (B.pet) free(B.pet > 1 ? 'Several very good pets' : '1 very good pet', '', 7, "Who's counting");
-    if (B.kid) free(B.kid > 1 ? 'Kids' : '1 kid', 'Would buy again', 9, 'Everything');
-    free('1 thing you said in ' + (YEAR - A.age + 15), 'Replayed nightly', 5, 'Overdue');
+    for (const [aisle, list] of AISLES) {
+      const got = list.filter((q) => B[q.id]); if (got.length) items.push({ k: 'dept', l: aisle, w: -1 });
+      got.forEach((q) => items.push(line(q, B[q.id] - 1)));
+    }
+    if (A.own.length) items.push({ k: 'dept', l: 'Own items', w: -1 });
+    A.own.forEach((o) => items.push({ k: 'r', l: o.l, m: o.m, n: o.m ? 'Cashier asked no questions' : 'Cashier understood', w: 12, free: !o.m }));
+    items.push({ k: 'dept', l: 'Added automatically', w: -1 });
+    free('1 thing you said in ' + (YEAR - A.age + 15), 'Replayed nightly', 6, 'Overdue');
     if (A.phone && phoneYears()) free(yrs(phoneYears()) + ' years on your phone', 'Day and night, back to back', 5);
     free(yrs(A.age / 3) + ' years asleep', 'Best value on this receipt', 4);
-    free(num(days()) + ' sunsets', 'Most not collected', 7);
+    free(num(days()) + ' sunsets', 'Most not collected', 5);
     pay('1 bag for life', 0.1, '', 0);
     if (A.name) free('1 call to ' + A.name, 'Paid. Not collected', 20);
 
@@ -120,6 +115,7 @@
       const l = (q.l || '').toUpperCase(), r = (right(q) || '').toUpperCase();
       if (q.k === 'logo') { fit(l, fs * 4.6, 'Dela', W * 0.8); y += fs * 4.6; text(l, mid, y, 'center'); y += fs * 0.7; }
       else if (q.k === 'c') { font(fs); y += fs * 1.45; text(l, mid, y, 'center'); }
+      else if (q.k === 'dept') { font(fs); y += fs * 2.1; text('* ' + l + ' *', mid, y, 'center', FADED); y += fs * 0.25; }
       else if (q.k === 'gap') y += fs * 1.6;
       else if (q.k === 'rule') { y += fs * 0.9; if (!dry) { c.fillStyle = '#8F867A'; for (let x = X; x < R; x += fs * 0.7) c.fillRect(x, y, fs * 0.4, Math.max(2, fs * 0.09)); } y += fs * 0.5; }
       else if (q.k === 'huge') { fit(l, fs * 5.2, 'Dela', W * 0.86); y += fs * 4.6; text(l, mid, y, 'center'); y += fs * 0.5; }
@@ -159,8 +155,10 @@
     [cv, c] = canvas(1080, 1920);
     if (kind === 'bill') {
       c.fillStyle = '#FFC629'; c.fillRect(0, 0, 1080, 1920);
-      const keep = new Set([...d.items].sort((a, b) => b.w - a.w).slice(0, 8));
-      const rest = d.items.filter((i) => !keep.has(i)), more = { k: 'r', l: '+ ' + rows(rest.length, 'more line', 'more lines'), m: rest.reduce((a, i) => a + (i.m || 0), 0) };
+      // The picture holds 8 lines: the call and own items first, then a mix that "Swap the lines" changes.
+      const real = d.items.filter((i) => i.k === 'r'), rank = new Map(real.map((q, i) => [q, q.w >= 12 ? q.w : mix ? (q.w ? ((i + 1) * 7919 * mix) % 101 / 10 : -1) : q.w]));
+      const keep = new Set([...real].sort((a, b) => rank.get(b) - rank.get(a)).slice(0, 8));
+      const rest = real.filter((i) => !keep.has(i)), more = { k: 'r', l: '+ ' + rows(rest.length, 'more line', 'more lines'), m: rest.reduce((a, i) => a + (i.m || 0), 0) };
       const lines = [d.lines[0], { k: 'c', l: 'One per customer. No refunds.' }, { k: 'rule' }, ...d.items.filter((i) => keep.has(i)), more, { k: 'rule' }, { k: 't', l: 'Total so far', m: d.total },
         { k: 'p', l: 'Change due', r: num(d.sat) + ' Saturdays' }];
       let fs = 38; const W = 860; while (paint(c, lines, 0, 0, W, fs, true) > 1210) fs--;
@@ -260,8 +258,9 @@
         f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.age = Math.max(18, Math.min(99, A.age + +b.dataset.d)); press(); up(); });
         f.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { A.cur = b.dataset.c; A.rent = null; press(); up(); }); up();
       }, after: () => [`${num(days())} days old. No warranty left.`, 'confident'] },
-    { title: 'Coffees you buy?', html: () => picks(COFFEE, A.coffee), wire: (f) => choose(f, (v) => { A.coffee = v; }), ok: () => A.coffee !== null,
-      after: () => { const n = coffees(), tubs = Math.round(n * 0.25 / 150); return n ? [n < 600 ? `${num(n)} coffees. Not even one bathtub. Yet.` : `${num(n)} coffees. That is ${tubs > 1 ? tubs + ' bathtubs' : 'one bathtub'} full.`, 'realization'] : ['No coffee. I don’t trust you, but fine.', 'sly']; } },
+    { title: 'What keeps you awake?', html: () => `<div class="tabs six">${Object.keys(DRINKS).map((k) => `<button type="button" data-d="${k}">${k}</button>`).join('')}</div>` + picks(COFFEE, A.coffee), ok: () => A.coffee !== null,
+      wire(f) { const up = () => f.querySelectorAll('[data-d]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.d === A.drink)); up(); f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.drink = b.dataset.d; press(); up(); quick(); }); choose(f, (v) => { A.coffee = v; }); },
+      after: () => { const n = coffees(), tubs = Math.round(n * 0.25 / 150), w = num(n) + ' ' + DRINKS[A.drink][1]; return !n ? ['Nothing? I don’t trust you, but fine.', 'sly'] : n < 600 ? [`${w}. Not even one bathtub. Yet.`, 'confident'] : [`${w}. That is ${tubs > 1 ? tubs + ' bathtubs' : 'one bathtub'} full.`, 'realization']; } },
     { title: 'Rent or mortgage?', html: () => `<div class="opts"><button type="button" class="opt" data-v="pay">I pay for it</button><button type="button" class="opt" data-v="parents">I’m at my parents’</button></div><div id="pay" style="margin-top:16px"><div class="big"><button type="button" class="step" data-d="-50" aria-label="Less">−</button><output class="money" id="v"></output><button type="button" class="step" data-d="50" aria-label="More">+</button></div><input type="range" id="r" min="0" step="50" aria-label="Your share of rent or mortgage per month"><div class="row2"><span>Paying since age</span><div class="mini"><button type="button" class="step" data-s="-1" aria-label="Earlier">−</button><output id="s"></output><button type="button" class="step" data-s="1" aria-label="Later">+</button></div></div></div>`,
       wire(f) {
         const P = CUR[A.cur]; A.home = A.home || 'pay'; if (A.rent === null) A.rent = P.rent; A.since = Math.min(A.since || Math.min(24, A.age - 1), A.age);
@@ -272,27 +271,51 @@
         f.querySelectorAll('[data-v]').forEach((b) => b.onclick = () => { A.home = b.dataset.v; press(); up(); }); up();
       }, after: () => (A.home === 'pay' && homeYears() * A.rent ? [`${cash(homeYears() * 12 * A.rent)}. And the tap still drips.`, 'disappointed'] : ['Free room, free fridge. Say thanks tonight.', 'sly']) },
     { title: 'Hours a day on your phone?', html: () => picks(PHONE, A.phone), wire: (f) => choose(f, (v) => { A.phone = v; }), ok: () => A.phone !== null,
-      after: () => [phoneYears() >= 1 ? `${yrs(phoneYears())} years, day and night. You’re doing it now.` : 'You’re doing it now.', 'deadpan'] },
-    { title: 'What else is on the bill?', cls: 'bill', html: () => '<p class="fine">Tap once for some, twice for lots.</p><div class="opts">' + Object.keys(BILL).map((k) => `<button type="button" class="opt" data-k="${k}"></button>`).join('') + '</div>',
-      wire(f) {
-        f.querySelectorAll('[data-k]').forEach((b) => { const k = b.dataset.k, up = () => { const n = A.bill[k] || 0; b.innerHTML = BILL[k][0] + (n ? `<small>${BILL[k][n]}</small>` : ''); b.setAttribute('aria-pressed', n > 0); }; up(); b.onclick = () => { A.bill[k] = ((A.bill[k] || 0) + 1) % 3; press(); up(); quick(); }; });
-      }, after: () => (Object.values(A.bill).some(Boolean) ? ['I’ve seen worse. Not today, though.', 'sly'] : ['Nothing? It’s just the two of us here.', 'sly']) },
+      after: () => [phoneYears() >= 1 ? `${yrs(phoneYears())} years of screen. Now tap what’s yours. Twice for lots.` : 'Now tap what’s yours. Twice for lots.', 'deadpan'] },
+    { title: 'What else goes through?', cls: 'bill', html: () => '<div class="tabs six" id="aisles"></div><div id="shelf"></div>', wire: wireShelf, go: () => { if (aisle < AISLES.length) { aisle++; ask(); return true; } return false; },
+      after: () => { const n = Object.values(A.bill).filter(Boolean).length + A.own.length; return n > 14 ? [`${n} items. I’ll need more paper.`, 'realization'] : n ? ['I’ve seen worse. Not today, though.', 'sly'] : ['Nothing? It’s just the two of us here.', 'sly']; } },
     { title: 'Who do you keep meaning to call?', cls: 'call', html: () => `<p class="fine">A name is enough. You can leave it empty.</p><input type="text" id="name" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Name" placeholder="Name"><div class="names">${[MUM, 'Dad', 'Grandma', 'An old friend'].map((n) => `<button type="button" class="opt" data-n="${n}">${n}</button>`).join('')}</div>`,
       wire(f) { const i = f.querySelector('#name'); i.value = A.name; i.oninput = () => { A.name = i.value.trim().slice(0, 14); }; f.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { i.value = A.name = b.dataset.n; press(); }); } },
   ];
+  let aisle = 0;
+  function wireShelf(f) {
+    const names = [...AISLES.map((a) => a[0]), OWN], tabs = f.querySelector('#aisles'), shelf = f.querySelector('#shelf');
+    const count = (i) => (i < AISLES.length ? AISLES[i][1].filter((q) => A.bill[q.id]).length : A.own.length);
+    const head = () => { tabs.innerHTML = names.map((n, i) => `<button type="button" data-a="${i}" aria-pressed="${i === aisle}">${n}${count(i) ? `<i>${count(i)}</i>` : ''}</button>`).join(''); tabs.querySelectorAll('button').forEach((b) => b.onclick = () => { aisle = +b.dataset.a; press(); ask(); }); };
+    head();
+    if (aisle < AISLES.length) {
+      shelf.innerHTML = '<div class="opts">' + AISLES[aisle][1].map((q) => `<button type="button" class="opt" data-k="${q.id}"></button>`).join('') + '</div>';
+      AISLES[aisle][1].forEach((q) => {
+        const b = shelf.querySelector(`[data-k=${q.id}]`), up = () => { const n = A.bill[q.id] || 0; b.innerHTML = q.t + (n ? `<small>${q.how[n - 1]}</small>` : ''); b.setAttribute('aria-pressed', n > 0); }; up();
+        b.onclick = () => {
+          const n = A.bill[q.id] = ((A.bill[q.id] || 0) + 1) % 3; up(); head(); quick(); beep();
+          if (n) { const x = line(q, n - 1); say(`${x.l}, ${right(x)}. ${x.n}.`.replace(/\.\.$/, '.'), x.free ? 'confident' : x.m > 20000 ? 'realization' : n > 1 ? 'sly' : 'deadpan'); } else say('Taken off. I still saw it.', 'deadpan');
+        };
+      });
+      return;
+    }
+    shelf.innerHTML = '<p class="fine">Something only you would have on there.</p><div class="own"><input type="text" id="ownl" maxlength="22" autocomplete="off" placeholder="1 bad perm" aria-label="Your own item"><input type="text" id="ownm" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="0" aria-label="Price"><button type="button" class="opt" id="ownadd">Add</button></div><div class="names" id="ownlist"></div>';
+    const l = shelf.querySelector('#ownl'), m = shelf.querySelector('#ownm');
+    const list = () => { const box = shelf.querySelector('#ownlist'); box.innerHTML = ''; A.own.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-label', 'Remove ' + o.l); b.textContent = o.l + ' ×'; b.onclick = () => { A.own.splice(i, 1); list(); head(); quick(); }; box.appendChild(b); }); shelf.querySelector('.own').hidden = A.own.length >= 4; };
+    addOwn = () => { const t = l.value.trim(); if (!t || A.own.length >= 4) return false; A.own.push({ l: t.slice(0, 22), m: Math.min(9999999, +m.value.replace(/[^0-9]/g, '') || 0) }); l.value = m.value = ''; beep(); say(`${t}. I won’t ask.`, 'realization'); list(); head(); quick(); return true; };
+    shelf.querySelector('#ownadd').onclick = () => addOwn(); list();
+  }
+  let addOwn = () => false;
+  const beep = () => { tone(1980, 0.09, 0.06); if (navigator.vibrate) navigator.vibrate(8); };
   function choose(f, set) { f.querySelectorAll('[data-v]').forEach((b) => b.onclick = () => { set(+b.dataset.v); press(); f.querySelectorAll('[data-v]').forEach((o) => o.setAttribute('aria-pressed', o === b)); quick(); f.querySelector('.go').disabled = false; clearTimeout(choose.t); const at = step; choose.t = setTimeout(() => { if (step === at) next(); }, 260); }); }
 
   function ask() {
     const q = Q[step], f = $('form'), last = step === Q.length - 1; f.innerHTML = '';
-    f.append(h(`<fieldset class="${q.cls || ''}"><legend tabindex="-1">${q.title}</legend>${q.html()}</fieldset><div class="nav"><button type="button" class="key back" aria-label="Back">←</button><button class="key go">${last ? 'Print my life' : 'Next'}</button></div>`));
+    f.append(h(`<fieldset class="${q.cls || ''}"><legend tabindex="-1">${q.title}</legend>${q.html()}</fieldset><div class="nav"><button type="button" class="key back" aria-label="Back">←</button>${q.go && aisle < AISLES.length ? '<button type="button" class="key done">Done</button>' : ''}<button class="key go">${last ? 'Print my life' : q.go && aisle < AISLES.length ? (aisle + 1 < AISLES.length ? AISLES[aisle + 1][0] : OWN) + ' →' : 'Next'}</button></div>`));
     q.wire(f); f.querySelector('.go').disabled = !!(q.ok && !q.ok()); f.querySelector('.go').style.opacity = q.ok && !q.ok() ? 0.35 : 1;
-    f.querySelector('.back').onclick = () => { press(); if (step) { step--; ask(); } else { stage('intro'); } };
+    const fin = f.querySelector('.done'); if (fin) fin.onclick = () => { press(); next(); };
+    f.querySelector('.back').onclick = () => { press(); if (q.go && aisle) { aisle--; ask(); } else if (step) { step--; ask(); } else { stage('intro'); } };
     f.querySelector('legend').focus({ preventScroll: true }); scrollTo(0, 0);
   }
   function next() { const q = Q[step]; if (q.ok && !q.ok()) return; clearTimeout(choose.t); if (step === Q.length - 1) return print(); if (q.after) say(...q.after()); quick(); step++; ask(); }
-  $('form').onsubmit = (e) => { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); press(); next(); };
+  $('form').onsubmit = (e) => { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); press(); const q = Q[step]; if (q.go) { if (aisle >= AISLES.length) { if (addOwn()) return; } if (q.go()) return; } next(); };
   function stage(s) { body.dataset.stage = s; document.querySelector('.intro').hidden = s !== 'intro'; $('form').hidden = s !== 'ask'; $('counter').hidden = s === 'printing' || s === 'done'; $('printing').hidden = s !== 'printing'; $('done').hidden = s !== 'done'; if (s !== 'printing') $('mute').hidden = true; else if (ac) $('mute').hidden = false; }
-  function start() { sound(); A = fresh(); step = 0; tally = shown = 0; hideMoney = $('hide').checked = false; body.classList.remove('dusk'); say('Next, please.', 'deadpan'); stage('ask'); ask(); scrollTo(0, 0); }
+  function start() { sound(); A = fresh(); step = aisle = 0; mix = 1; tally = shown = 0; hideMoney = $('hide').checked = false; body.classList.remove('dusk'); say('Next, please.', 'deadpan'); stage('ask'); ask(); scrollTo(0, 0); }
   $('start').onclick = () => { track('life_start'); start(); };
   $('again').onclick = start;
 
@@ -311,12 +334,12 @@
     if (calm) return finish();
     await wait(650); let i = 0;
     for (const x of d.lines) {
-      if (me !== run) return; const item = x.k === 'r'; if (item) i++;
+      if (me !== run) return; const item = x.k === 'r'; if (item) i++; const many = d.items.length > 24;
       if (x.m && item) tally += x.m;
       if (x.free) mood.expr = 'confident'; else if (x.m > 20000) mood.expr = 'realization'; else if (x.m) mood.expr = 'sly';
       if (x.k === 't') { mood.expr = 'deadpan'; await wait(500 / hurry); }
-      await feed(box, x, item ? 300 : 170); if (x.k === 't') { tone(1319, 0.5); tone(1760, 0.9, 0.12, 0.09); }
-      await wait((item ? Math.max(170, 620 - i * 45) : x.k === 't' ? 1100 : 40) / hurry); // starts slow enough to read, then rattles
+      await feed(box, x, item ? (many && i > 10 ? 190 : 300) : 170); if (x.k === 't') { tone(1319, 0.5); tone(1760, 0.9, 0.12, 0.09); }
+      await wait((item ? Math.max(many ? 90 : 170, 620 - i * 45) : x.k === 't' ? 1100 : 40) / hurry); // starts slow enough to read, then rattles
     }
     if (me !== run) return; hurry = Math.min(hurry, 1.6);
     await wait(900); body.classList.add('dusk'); mood.expr = 'confident'; mood.look = 0.2; mood.lookY = 0; tone(220, 1.6, 0.08); await wait(1500);
@@ -339,15 +362,17 @@
   }
 
   // ---------- sharing ----------
+  let mix = 1;
   let kind = 'change', file = null, cardUrl = '';
   async function card(k) {
-    kind = k; file = null; $('sharemsg').textContent = ''; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.card === k)); document.querySelector('.card').classList.toggle('tall', k === 'full'); document.querySelector('.hide').hidden = k === 'change';
+    kind = k; file = null; $('sharemsg').textContent = ''; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.card === k)); document.querySelector('.card').classList.toggle('tall', k === 'full'); document.querySelector('.hide').hidden = k === 'change'; $('swap').hidden = k !== 'bill';
     try { await Promise.all([document.fonts.load('40px Dela'), document.fonts.load('40px Departure')]); } catch (e) { /* draw with the fallback font */ }
     const blob = await new Promise((r) => picture(k).toBlob(r, 'image/png')); if (kind !== k || !blob) return;
     file = new File([blob], 'my-life-receipt.png', { type: 'image/png' }); if (cardUrl) URL.revokeObjectURL(cardUrl); cardUrl = URL.createObjectURL(blob);
     $('card').src = cardUrl; $('card').alt = k === 'change' ? 'Picture of your change in Saturdays' : 'Picture of your life receipt';
   }
   $('tabs').onclick = (e) => { const k = e.target.dataset.card; if (k) card(k); };
+  $('swap').onclick = () => { mix++; card('bill'); };
   $('hide').onchange = (e) => { hideMoney = e.target.checked; card(kind); };
   $('share').onclick = async () => {
     if (!file) return; track('life_share'); const msg = $('sharemsg'), text = `I have ${num(build().sat)} Saturdays left. Yours? tanukio.app/life`;
@@ -360,9 +385,8 @@
   function maths() {
     const P = CUR[A.cur], c = A.cur, li = [
       'It’s an estimate at today’s prices, not your accounts. Items marked ' + c + '0.00 are not in the total.',
-      `Coffee ${c}${P.coffee.toFixed(2)} since age 16. Weekly shop ${c}${P.shop} for as long as you’ve paid for home.`,
-      `Takeaway ${c}${P.take} and cigarette ${c}${P.cig.toFixed(2)} since 18, for 40 years at most. Night out ${c}${P.night}, for 20.`,
-      `Subscription ${c}${P.sub} a month since 2014. Parcel ${c}${P.parcel} since 2012. Gym ${c}${P.gym} a month. Car ${c}${num(P.car)}. Wedding ${c}${num(P.wedding)}.`,
+      `${A.drink} ${c}${DRINKS[A.drink][2][P.i].toFixed(2)} since age 16. Weekly shop ${c}${P.shop} for as long as you’ve paid for home.`,
+      ...AISLES.flatMap((a) => a[1]).filter((q) => A.bill[q.id] && !q.free).map((q) => { const lv = A.bill[q.id] - 1, p = q.p2 ? q.p2[lv][P.i] : q.p[P.i]; return `${q.t}: ${c}${p % 1 ? p.toFixed(2) : num(p)} each, ${q.how[lv]}` + (q.y ? `, from age ${q.from}${q.cap ? `, for ${q.cap} years at most` : ''}` : '') + '.'; }),
       'Phone time counts from age 12, or from 2012. Sleep is a third of your life.',
       'Saturdays left come from rounded averages for your age (US if you pay in $, otherwise EU). Nobody knows your real number, me included.',
       '“Awake, but on phone” takes your daily hours out of 16 waking hours.',
