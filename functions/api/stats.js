@@ -20,5 +20,6 @@ export async function onRequestGet({ request, env }) {
   if (campaign) { sql += ' AND campaign = ?'; args.push(campaign.toLowerCase()); }
   sql += ' GROUP BY day, source, medium, campaign, device, event ORDER BY day, source, campaign, device, event';
   const { results } = await env.STATS.prepare(sql).bind(...args).all();
-  return Response.json({ generated: new Date().toISOString(), rows: results }, { headers: { 'Cache-Control': 'no-store' } });
+  const refs = (await env.STATS.prepare('SELECT day, ref, device, SUM(n) AS n FROM refs WHERE day >= ? GROUP BY day, ref, device ORDER BY day, ref').bind(from).all()).results;
+  return Response.json({ generated: new Date().toISOString(), rows: results, refs }, { headers: { 'Cache-Control': 'no-store' } });
 }

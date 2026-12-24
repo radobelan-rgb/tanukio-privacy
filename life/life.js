@@ -396,7 +396,7 @@
 
   // ---------- anonymous counts (same endpoint and rules as /stats.js; no answers are sent) ----------
   function track(event) {
-    if (location.hostname !== 'tanukio.app' || navigator.webdriver) return; const q = new URLSearchParams(location.search), g = (k) => q.get('utm_' + k) || '';
+    if (location.hostname !== 'tanukio.app' || navigator.webdriver) return; try { if (localStorage.getItem('tanukioStatsKey')) return; } catch (e) { /* the owner's own visits are not counted */ } const q = new URLSearchParams(location.search), g = (k) => q.get('utm_' + k) || '';
     const data = JSON.stringify({ event, source: g('source'), medium: g('medium'), campaign: g('campaign') || 'print_your_life', lang: 'en' });
     if (!(navigator.sendBeacon && navigator.sendBeacon('/api/e', new Blob([data], { type: 'application/json' })))) fetch('/api/e', { method: 'POST', body: data, keepalive: true, headers: { 'Content-Type': 'application/json' } });
   }

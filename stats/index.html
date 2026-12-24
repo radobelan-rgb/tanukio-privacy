@@ -115,7 +115,8 @@
     return m;
   }
 
-  function render(rows, days) {
+  var REFS = { 'instagram.com':'Instagram', 'l.instagram.com':'Instagram (odkaz)', 'facebook.com':'Facebook', 'm.facebook.com':'Facebook', 'l.facebook.com':'Facebook (odkaz)', 'lm.facebook.com':'Facebook (odkaz)', 'youtube.com':'YouTube', 'm.youtube.com':'YouTube', 't.co':'X / Twitter', 'threads.net':'Threads', 'tiktok.com':'TikTok', 'google.com':'Google vyhľadávanie', 't.mtrbio.com':'SmartLink (Metricool)', 'play.google.com':'Google Play', 'radobelan-rgb.github.io':'Stará adresa webu' };
+  function render(rows, days, refs) {
     var out = document.getElementById('out');
     out.textContent = '';
     var from = '0000-00-00';
@@ -155,17 +156,25 @@
       Object.keys(byDev).map(function (k) { return [k, byDev[k].v, byDev[k].c, byDev[k].i]; })
         .sort(function (a, b) { return b[1] - a[1]; })));
 
+    var rm = {};
+    (refs || []).filter(function (r) { return r.day >= from; }).forEach(function (r) {
+      var k = r.ref ? (REFS[r.ref] ? REFS[r.ref] + ' (' + r.ref + ')' : r.ref) : 'Nedá sa zistiť (napísaná adresa, záložka alebo appka nepovie)';
+      rm[k] = (rm[k] || 0) + r.n;
+    });
+    out.appendChild(table('Odkiaľ prišli návštevy „Priamo“', 'Pri návštevách bez označenia kampane meriame doménu stránky, z ktorej človek prišiel (len od 24. 12. popoludní). Tvoje vlastné návštevy z prehliadača, kde si otvoril túto stránku, sa už nerátajú.', ['Stránka', 'Návštevy'],
+      Object.keys(rm).map(function (k) { return [k, rm[k]]; }).sort(function (a, b) { return b[1] - a[1]; })));
+
     var byDay = group(rows, function (r) { return r.day; });
     out.appendChild(table('Po dňoch', null, ['Deň', 'Návštevy', 'Kliky na Play', 'Chcú na iPhone'],
       Object.keys(byDay).sort().reverse().map(function (k) { return [skDate(k), byDay[k].v, byDay[k].c, byDay[k].i]; })));
   }
 
-  var data = null, current = '7';
+  var data = null, refsData = [], current = '7';
   document.getElementById('periods').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
     current = b.getAttribute('data-days');
-    if (data) render(data, current);
+    if (data) render(data, current, refsData);
   });
 
   var m = location.hash.match(/k=([^&]+)/);
@@ -181,8 +190,8 @@
     })
     .then(function (j) {
       if (!j.rows) throw new Error(j.error || 'bez údajov');
-      data = j.rows;
-      render(data, current);
+      data = j.rows; refsData = j.refs || [];
+      render(data, current, refsData);
       document.getElementById('gen').textContent = 'Načítané ' + new Date(j.generated).toLocaleString('sk-SK') + '. Pre nové čísla obnov stránku.';
     })
     .catch(function (err) {
