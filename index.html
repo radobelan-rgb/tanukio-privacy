@@ -1,160 +1,154 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tanukio Privacy Policy</title>
-<meta name="theme-color" content="#fbf8f2">
-<meta name="description" content="Learn how Tanukio handles personal data, receipt scanning, backups and privacy controls.">
-<link rel="canonical" href="https://radobelan-rgb.github.io/tanukio-privacy/">
-<style>
-:root{color-scheme:light;--bg:#fbf8f2;--panel:#ffffff;--ink:#1b1f1c;--muted:#6b665c;--accent:#1f4d3a;--line:#e4ded2}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
-a{color:#1f4d3a;text-underline-offset:4px}a:hover{color:#2a6450}
-a:focus-visible{outline:3px solid #1f4d3a;outline-offset:4px}
-.skip-link{position:absolute;top:-80px;left:16px;padding:12px;background:#fff;color:#171123;z-index:3}.skip-link:focus{top:12px}
-.topbar{border-bottom:1px solid var(--line);background:#f1ece2}
-.topbar-inner{max-width:1100px;margin:auto;min-height:80px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{color:#1b1f1c;text-decoration:none;font-weight:800;font-size:25px;letter-spacing:-1.1px}.brand span{color:#1f4d3a}
-.back{font-size:13px;font-weight:700;color:#1f4d3a;text-decoration:none;border:1px solid #cfd9cf;border-radius:8px;padding:10px 14px;white-space:nowrap}.back:hover{background:#e2eee6}
-.legal-label{max-width:960px;margin:64px auto 18px;padding:0 30px;color:#1f4d3a;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-main{max-width:900px;margin:0 auto 75px;padding:55px 62px 60px;background:var(--panel);border:1px solid #e4ded2;border-radius:18px;box-shadow:0 18px 55px #14302a14}
-main h1{font-size:clamp(32px,5vw,46px);line-height:1.15;letter-spacing:-.04em;margin:0 0 16px;color:#1b1f1c}
-main h2{font-size:19px;line-height:1.4;letter-spacing:-.01em;margin:35px 0 8px;color:#1f4d3a}
-main p, main li{font-size:15px;color:var(--muted);line-height:1.85}
-main p{margin:0 0 16px}main strong{color:#1b1f1c}
-main hr{border:0;border-top:1px solid #e4ded2;margin:60px 0}
-main small{color:#6b665c}.note{background:#e2eee6;border-radius:10px;padding:14px 16px}
-footer{border-top:1px solid var(--line);background:#f1ece2}footer div{max-width:1100px;margin:auto;padding:25px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#6b665c;font-size:12px}footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{color:#1f4d3a}
-@media(max-width:650px){.topbar-inner{min-height:70px;padding:0 20px}.brand{font-size:23px}.legal-label{margin-top:40px;padding:0 20px}main{margin:0 14px 50px;padding:32px 22px 38px;border-radius:14px}main h2{font-size:18px}main p,main li{font-size:15px}footer div{padding:22px 20px;align-items:flex-start;flex-direction:column}.back{font-size:12px;padding:9px 11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  if (location.hostname === 'radobelan-rgb.github.io') location.replace('https://tanukio.app/privacy/' + location.search + location.hash);
+  </script>
+  <script>
+  (function () {
+    var langs = ["sk", "cs", "de", "es", "fr", "hu", "it", "pl", "tr"];
+    var pick = null;
+    try { pick = localStorage.getItem('tanukio_lang'); } catch (e) {}
+    if (!pick) {
+      var prefs = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < prefs.length && !pick; i++) {
+        var l = String(prefs[i]).toLowerCase().split('-')[0];
+        if (l === 'en') pick = 'en';
+        else if (langs.indexOf(l) >= 0) pick = l;
+      }
+    }
+    if (pick && pick !== 'en' && langs.indexOf(pick) >= 0) {
+      location.replace(pick + '/' + location.search + location.hash);
+    }
+  })();
+  </script>
+  <meta name="description" content="Tanukio is an Android app for receipts, expenses, income and monthly budgets. Snap a receipt, plan your month, build a safety net. No account needed.">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="canonical" href="https://tanukio.app/">
+  <link rel="alternate" hreflang="en" href="https://tanukio.app/">
+  <link rel="alternate" hreflang="sk" href="https://tanukio.app/sk/">
+  <link rel="alternate" hreflang="cs" href="https://tanukio.app/cs/">
+  <link rel="alternate" hreflang="de" href="https://tanukio.app/de/">
+  <link rel="alternate" hreflang="es" href="https://tanukio.app/es/">
+  <link rel="alternate" hreflang="fr" href="https://tanukio.app/fr/">
+  <link rel="alternate" hreflang="hu" href="https://tanukio.app/hu/">
+  <link rel="alternate" hreflang="it" href="https://tanukio.app/it/">
+  <link rel="alternate" hreflang="pl" href="https://tanukio.app/pl/">
+  <link rel="alternate" hreflang="tr" href="https://tanukio.app/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://tanukio.app/">
+  <meta property="og:url" content="https://tanukio.app/">
+  <meta property="og:image" content="https://tanukio.app/assets/og-feature.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Tanukio: Budget &amp; Receipts">
+  <meta property="og:description" content="Snap receipts. Plan your month. Private by design, no account needed.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Tanukio: Budget &amp; Receipts for Android</title>
+  <link rel="icon" href="assets/icon-128.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<a class="skip-link" href="#legal-content">Skip to privacy policy</a>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="app/" aria-label="Tanukio home">tanukio<span>.</span></a><a class="back" href="app/">← Back to Tanukio</a></div></header>
-<div class="legal-label">✳ &nbsp; Your data, your choice</div>
-<main id="legal-content">
-<h1>Tanukio Privacy Policy</h1>
-<p><strong>Last updated:</strong> 22 December 2026</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span class="announcement-dot"></span> New in 1.2: a fresh look, monthly plan and documents in one place <span aria-hidden="true">✳</span></div>
+  <header class="site-header">
+    <div class="nav container">
+      <a class="brand" href="#top" aria-label="Tanukio home"><img src="assets/icon-128.png" alt="" width="44" height="44"><span>tanukio<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Main navigation" class="nav-links"><a href="#screens">Screens</a><a href="#features">Features</a><a href="#privacy">Privacy</a></nav>
+      <a class="button button-small button-dark js-play" href="https://play.google.com/store/apps/details?id=com.tanukio.app">Get the app <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-<p>Tanukio is a personal expense, receipt and warranty management application for Android. This policy explains what information Tanukio processes, what stays on your device, what may be sent to service providers, and what choices you have.</p>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-icon">✳</span> BUDGET &amp; RECEIPTS FOR ANDROID</div>
+          <h1>Snap a receipt.<br><em>Done.</em></h1>
+          <p class="hero-lead">Meet <strong>Tanukio</strong>, your little money sidekick. Scan receipts, see where your money goes, plan your month and build a safety net, all in one private app.</p>
+          <div class="hero-actions">
+            <a class="button button-dark button-large play-button js-play" href="https://play.google.com/store/apps/details?id=com.tanukio.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5 15 12 4.5 20.5V3.5Zm11.8 7.4 2.9-1.8c.9-.6 1.6-.2 1.6.9v4c0 1.1-.7 1.5-1.6.9l-2.9-1.8L17.7 12l-1.4-1.1ZM6.1 2.8l9 7.3 2.4-1.5-10-5.7c-.5-.3-1-.3-1.4-.1Zm0 18.4c.4.2.9.2 1.4-.1l10-5.7-2.4-1.5-9 7.3Z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+            <a class="text-link" href="#screens">See the app <span aria-hidden="true">↘</span></a>
+          </div>
+          <p class="hero-note"><span>✓</span> Free to start <span>✓</span> No account <span>✓</span> Data stays on your phone</p>
+        </div>
+        <div class="hero-visual" aria-label="Tanukio, a tanuki mascot scanning a receipt with a phone">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-stamp"><span>GOOD WITH</span><strong>money<br>moments.</strong><i>✳</i></div>
+          <div class="mascot-halo"></div><img class="mascot mascot-hero" src="assets/scan.webp" alt="">
+          <div class="receipt-note"><span class="receipt-icon" aria-hidden="true">↗</span><div><strong>Keep the receipt.</strong><small>Skip the clutter.</small></div><span class="receipt-spark" aria-hidden="true">✳</span></div>
+          <span class="hero-star star-one" aria-hidden="true">✳</span><span class="hero-star star-two" aria-hidden="true">✦</span>
+        </div>
+      </div>
+      <div class="hero-bottom container"><span>STOP GUESSING. START TRACKING.</span><a href="#screens" aria-label="See the app">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
+    </section>
 
-<p><strong>Privacy contact:</strong> <a href="mailto:support.tanukio@gmail.com">support.tanukio@gmail.com</a></p>
+    <section class="gallery section-pad" id="screens">
+      <div class="container">
+        <div class="section-heading"><div><span class="kicker"><span>01</span> A LOOK INSIDE</span><h2>Everything important.<br><em>All in one place.</em></h2></div><p>Real screens from Tanukio 1.2. Swipe through to see your day, receipts, history, insights, budget and documents.</p></div>
+        <ul class="shots">
+          <li><figure class="phone"><img src="shots/en/01-dnes.webp" width="540" height="960" alt="Tanukio screen: See what you can still spend" loading="lazy"></figure><h3>See what you can still spend</h3><p>Today shows what you can still spend this month and per day, and what needs a look.</p></li>
+          <li><figure class="phone"><img src="shots/en/02-pridat.webp" width="540" height="960" alt="Tanukio screen: Add anything in seconds" loading="lazy"></figure><h3>Add anything in seconds</h3><p>Scan a receipt, type an expense, add income, import a PDF invoice or put money aside.</p></li>
+          <li><figure class="phone"><img src="shots/en/03-blocek.webp" width="540" height="960" alt="Tanukio screen: Snap a receipt. Done." loading="lazy"></figure><h3>Snap a receipt. Done.</h3><p>Tanukio fills in the shop, amount and category from the photo. You check and save.</p></li>
+          <li><figure class="phone"><img src="shots/en/04-historia.webp" width="540" height="960" alt="Tanukio screen: Every euro, sorted" loading="lazy"></figure><h3>Every euro, sorted</h3><p>History by day with filters for needs, wants and income.</p></li>
+          <li><figure class="phone"><img src="shots/en/05-prehlady.webp" width="540" height="960" alt="Tanukio screen: Spot where it goes" loading="lazy"></figure><h3>Spot where it goes</h3><p>Insights compare expenses with income and show where the money went.</p></li>
+          <li><figure class="phone"><img src="shots/en/06-rozpocet.webp" width="540" height="960" alt="Tanukio screen: Plan your month" loading="lazy"></figure><h3>Plan your month</h3><p>A 50/30/20 plan, set-aside goal and recurring payments in one budget.</p></li>
+          <li><figure class="phone"><img src="shots/en/07-doklady.webp" width="540" height="960" alt="Tanukio screen: Keep every document" loading="lazy"></figure><h3>Keep every document</h3><p>Receipts, invoices, warranties and return deadlines in one place.</p></li>
+          <li><figure class="phone"><img src="shots/en/08-nastavenia.webp" width="540" height="960" alt="Tanukio screen: Private by design" loading="lazy"></figure><h3>Private by design</h3><p>App lock, automatic backups and privacy settings. Nothing is sent.</p></li>
+        </ul>
+        <div class="gallery-cta"><a class="button button-dark button-large play-button js-play" href="https://play.google.com/store/apps/details?id=com.tanukio.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5 15 12 4.5 20.5V3.5Zm11.8 7.4 2.9-1.8c.9-.6 1.6-.2 1.6.9v4c0 1.1-.7 1.5-1.6.9l-2.9-1.8L17.7 12l-1.4-1.1ZM6.1 2.8l9 7.3 2.4-1.5-10-5.7c-.5-.3-1-.3-1.4-.1Zm0 18.4c.4.2.9.2 1.4-.1l10-5.7-2.4-1.5-9 7.3Z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>
+      </div>
+    </section>
 
-<h2>1. Information stored on your device</h2>
-<p>Tanukio can store information you enter or create, such as expenses, amounts, currencies, merchants, dates, categories, budgets, notes, warranty information, preferences, an optional nickname, receipt images and imported PDF documents. This information is primarily stored locally on your Android device. Tanukio does not require a Tanukio account and does not provide a Tanukio cloud account for this information.</p>
+    <section class="intro section-pad" id="features">
+      <div class="container"><div class="section-heading"><div><span class="kicker"><span>02</span> A LITTLE HELP GOES A LONG WAY</span><h2>Small app.<br><em>Big picture.</em></h2></div><p>From the coffee you grabbed this morning to the warranty you might need next year, Tanukio keeps track of it.</p></div>
+      <div class="feature-grid six">
+        <article class="feature-card card-scan"><span class="feature-number">01 / RECEIPTS</span><div class="feature-emoji" aria-hidden="true">🧾</div><h3>Snap it. Save it.</h3><p>Take a photo of a receipt or import a PDF invoice. Tanukio reads the shop, amount and date on your phone, and you check before saving.</p></article>
+        <article class="feature-card card-home"><span class="feature-number">02 / TODAY</span><div class="feature-emoji" aria-hidden="true">👀</div><h3>Know what is left.</h3><p>Today shows what you can still spend this month and per day, with recurring payments still to come.</p></article>
+        <article class="feature-card card-plan"><span class="feature-number">03 / MONTHLY PLAN</span><div class="feature-emoji" aria-hidden="true">🗓️</div><h3>Plan your month.</h3><p>Start from 50/30/20 for needs, wants and savings, or make your own plan, then compare plan and reality.</p></article>
+        <article class="feature-card card-budget"><span class="feature-number">04 / TRENDS</span><div class="feature-emoji" aria-hidden="true">📊</div><h3>Spot the trends.</h3><p>Insights by month, trend and year show your expenses next to income and where the money went.</p></article>
+        <article class="feature-card card-reserve"><span class="feature-number">05 / RESERVE</span><div class="feature-emoji" aria-hidden="true">🛟</div><h3>Build a safety net.</h3><p>Set a goal for your reserve, record deposits and watch it grow. Track regular investment deposits too.</p></article>
+        <article class="feature-card card-warranty"><span class="feature-number">06 / DOCUMENTS</span><div class="feature-emoji" aria-hidden="true">🛡️</div><h3>Never miss a warranty.</h3><p>Receipts, invoices, warranties and return deadlines live together, with a reminder before they run out.</p></article>
+      </div></div>
+    </section>
 
-<h2>2. Receipt scanning, OCR and document import</h2>
-<p>Receipt recognition and document processing are designed to run on the device. Tanukio uses Google ML Kit components for text recognition and document scanning. The receipt images, document images and text supplied to ML Kit for recognition are processed on the device rather than uploaded to Google for recognition.</p>
-<p>Google ML Kit and Google Play services may nevertheless process limited technical information needed to provide and improve the SDK, such as device/app information, per-installation identifiers, API or feature usage information, performance metrics, error information, model/version information and information about the size of inputs or outputs. Google Play services may also download required scanner or ML models/components.</p>
+    <section class="story section-pad" id="how-it-works"><div class="container story-grid">
+      <div class="story-art"><div class="story-art-bg"></div><div class="story-circle"></div><img src="assets/mascot_receipt.webp" alt="Tanukio the tanuki holding a receipt" loading="lazy"><div class="story-label"><span>✳</span> YOUR FINANCES,<br>YOUR PACE.</div></div>
+      <div class="story-copy"><span class="kicker"><span>03</span> SIMPLE BY DESIGN</span><h2>Start with<br><em>one receipt.</em></h2><p class="story-lead">Getting a handle on your spending does not have to be complicated.</p>
+        <div class="step"><span>01</span><div><h3>Add an expense</h3><p>Scan a receipt, import a supported PDF invoice or add it by hand.</p></div></div>
+        <div class="step"><span>02</span><div><h3>Make a plan</h3><p>Pick a monthly plan and category budgets that fit your income.</p></div></div>
+        <div class="step"><span>03</span><div><h3>See the bigger picture</h3><p>Follow your history, trends, reserve and warranties in one place.</p></div></div>
+      </div>
+    </div></section>
 
-<h2>3. Optional payment-notification recognition</h2>
-<p>If you explicitly enable payment-notification recognition and grant Android notification access, Tanukio can read new notifications from supported banks, wallets and payment-like messages on your device in order to identify possible payments and prepare an expense suggestion for your review.</p>
-<p><strong>List of installed apps.</strong> So that you can choose which apps are your banks, Tanukio reads the names, icons and package names of the apps on your device that can be opened from the launcher and shows them to you as a list. The list is read only when you open it. Your choice of banks and wallets is saved only on your device and is not included in backups. The list of installed apps and your choice are never sent to us or to anyone else and are not used for analytics or advertising. Once you have chosen, Tanukio reads payments only from the apps you chose, from Google Wallet payments shown by Google Play services unless you left Google Wallet out, and from known bank and wallet apps you install later. If you skip the choice, Tanukio recognizes payment notifications automatically.</p>
-<p>Notifications that contain a one-time sign-in or payment code are ignored. If a notification about a completed payment also contains an approval code, the code is removed before the payment is read.</p>
-<p>The original bank or wallet notification text is processed locally. Tanukio does not store the raw notification text in the expense database or backups and does not automatically upload it. A recent payment-like notification that was not recognized may be kept temporarily in volatile memory so that you can choose to create a diagnostic report. Candidates older than approximately one hour are removed when another candidate is received or when the relevant settings screen is opened or resumed. Until that cleanup or until the app process ends, they may remain in memory longer.</p>
-<p>Tanukio may store privacy-reduced technical metadata about notification recognition locally, such as the source application, Android version, notification style and whether recognition succeeded. When optional usage analytics are enabled, only sanitized categorical diagnostic information may be sent to Firebase Analytics; raw notification text, amounts, balances, merchant names, card/account numbers and locations are not included.</p>
+    <section class="privacy section-pad" id="privacy"><div class="container privacy-grid"><div><span class="kicker kicker-light"><span>04</span> YOUR DATA, YOUR BUSINESS</span><h2>Private<br><em>by design.</em></h2><p>Your expense and receipt data stays on your device. Receipt recognition runs on your phone, and there is no Tanukio account and no bank login.</p><a class="light-link" href="/privacy/">Read our privacy policy <span aria-hidden="true">↗</span></a></div><div class="privacy-tiles"><div><span class="privacy-symbol">⌂</span><strong>Stored on your device</strong><p>Your expense data lives on your phone.</p></div><div><span class="privacy-symbol">✳</span><strong>No account required</strong><p>Get started without a Tanukio account.</p></div><div><span class="privacy-symbol">◉</span><strong>Your backups, your lock</strong><p>Back up to a folder you choose, such as Google Drive or an SD card, and lock the app if you like. Optional analytics and crash reports can be managed in settings.</p></div></div></div></section>
 
-<h2>4. Firebase Analytics — optional</h2>
-<p>Optional usage analytics are disabled by default on a fresh installation until you choose to enable them. If enabled, Tanukio uses Google Firebase Analytics to understand how app features and onboarding are used.</p>
-<p>Analytics may include app interactions, app language and selected settings, coarse device/locale information, an app-instance identifier and an optional coarse age group if you supplied one. Google Analytics may derive approximate location from network information such as a masked IP address.</p>
-<p>Tanukio is designed not to send receipt text, expense amounts, merchant names, product names, receipt photos, PDF contents, notes, your nickname or raw notification content to Firebase Analytics. Advertising storage, advertising user data and ad-personalization signals are disabled in the current release configuration.</p>
+    <section class="faq section-pad"><div class="container faq-grid"><div><span class="kicker"><span>05</span> GOOD TO KNOW</span><h2>A few little<br><em>answers.</em></h2></div><div class="faq-list">
+      <details><summary>What is Tanukio?<span>+</span></summary><p>Tanukio is an Android app for receipts, expenses, income, monthly plans, a savings reserve and purchase warranties.</p></details>
+      <details><summary>Is it free?<span>+</span></summary><p>Yes. All current features are available at no cost during the introductory period.</p></details>
+      <details><summary>Do I need to create an account?<span>+</span></summary><p>No. Tanukio does not need an account or a bank login.</p></details>
+      <details><summary>Does Tanukio scan receipts?<span>+</span></summary><p>Yes. It suggests the shop, date and amount from a photo or a PDF invoice. You check the details before you save.</p></details>
+      <details><summary>Can I back up my data?<span>+</span></summary><p>Yes. Create backups to a folder you choose and restore them when needed. There is no mandatory cloud sync.</p></details>
+      <details><summary>Is there an iPhone version?<span>+</span></summary><p>Not yet. Tanukio is available for Android on Google Play.</p></details>
+    </div></div></section>
 
-<h2>4a. Firebase Performance Monitoring — optional</h2>
-<p>When you enable optional usage analytics, Tanukio also enables Firebase Performance Monitoring. It is disabled by default on a fresh installation and follows the same analytics setting. It can collect performance measurements, such as the time needed for receipt recognition and app startup, and technical information such as app version, device and operating-system details, network type and app-instance or installation identifiers. Google's service may process network information, including an IP address, to provide the service.</p>
-<p>Tanukio's own receipt-processing performance measurements use fixed labels and durations; they are designed not to include receipt images, recognized text, merchant names or expense amounts.</p>
+    <section class="final-cta"><div class="container final-inner"><div class="final-copy"><span class="kicker"><span>✳</span> READY WHEN YOU ARE</span><h2>Make friends<br>with your <em>money.</em></h2><p>A little more clarity starts with your next receipt.</p><a class="button button-dark button-large play-button js-play" href="https://play.google.com/store/apps/details?id=com.tanukio.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5 15 12 4.5 20.5V3.5Zm11.8 7.4 2.9-1.8c.9-.6 1.6-.2 1.6.9v4c0 1.1-.7 1.5-1.6.9l-2.9-1.8L17.7 12l-1.4-1.1ZM6.1 2.8l9 7.3 2.4-1.5-10-5.7c-.5-.3-1-.3-1.4-.1Zm0 18.4c.4.2.9.2 1.4-.1l10-5.7-2.4-1.5-9 7.3Z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div><div class="final-art"><span>✳</span><img src="assets/mascot_thumbsup.webp" alt="" loading="lazy"></div></div></section>
+  </main>
 
-<h2>5. Technical crash reports</h2>
-<p>Tanukio uses Firebase Crashlytics for technical crash reporting. Crashlytics can process crash stack traces, relevant app state, application/device metadata and installation identifiers needed to diagnose stability problems. Tanukio's diagnostic code is designed not to attach receipt text, expense amounts, merchant names, photos, notes or raw notification contents to Crashlytics reports.</p>
-<p>Technical crash reporting is controlled separately in Tanukio's privacy and diagnostics settings. In the current public release it is disabled by default on a fresh install and is enabled only if you explicitly turn on technical crash reports. If you turn them off, Firebase applies that change on the next app launch.</p>
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true"><div><img src="assets/icon-128.png" alt=""><span><b>Tanukio</b>Free on Google Play</span></div><a class="js-play" href="https://play.google.com/store/apps/details?id=com.tanukio.app" tabindex="-1">Install</a></div>
 
-<h2>6. Firebase Remote Config</h2>
-<p>Tanukio uses Firebase Remote Config for limited configuration and product experiments. Remote configuration is fetched only after optional usage analytics are enabled in the current implementation. Firebase may process technical metadata such as app/device information, platform/OS information, language, country, timezone and an installation identifier to provide the service.</p>
+  <footer><div class="container footer-top"><a class="brand" href="#top"><img src="assets/icon-128.png" alt="" width="42" height="42"><span>tanukio<span class="brand-dot">.</span></span></a><p>A little companion for<br>everyday finances.</p><div class="footer-links"><a href="#screens">Screens</a><a href="/privacy/">Privacy policy</a><a href="https://www.instagram.com/tanukioofficial/">Instagram</a><a href="mailto:support.tanukio@gmail.com">Contact</a></div></div>
+    <nav class="container lang-switch" aria-label="Language"><span aria-hidden="true">🌐</span><a href="" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="sk/" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="cs/" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></nav>
+    <div class="container footer-bottom"><span>© 2026 Tanukio</span><span>MADE FOR EVERYDAY LIFE <span aria-hidden="true">✳</span></span></div></footer>
 
-<h2>7. Exchange rates</h2>
-<p>When currency conversion is needed, Tanukio may contact the European Central Bank's public exchange-rate service over HTTPS. This may also happen when refreshing existing foreign-currency expenses at app startup or after you change the selected currency. Requests include a date range for the rates; a historical request may reflect the date of an expense. Tanukio does not send receipt contents, amounts, merchant names, notes or your expense history to the ECB. Standard network metadata necessary to serve the request may be processed by the network provider and destination server.</p>
-
-<h2>8. Voluntary OCR feedback</h2>
-<p>Tanukio includes an optional feature that lets you prepare feedback intended to improve receipt recognition. Nothing is sent automatically. If you choose to use this feature, Tanukio creates a package on your device and opens a share/email application for you to send it.</p>
-<p>The feedback package can contain learned recognition rules and OCR diagnostics. These diagnostics may include merchant name, amount, currency, date, detected values and OCR text. Receipt photographs are included only if you explicitly select them. Receipt images and OCR text may contain personal, purchase or payment-related information, so Tanukio asks you to review your selection before sharing it.</p>
-<p>The default support destination is <a href="mailto:support.tanukio@gmail.com">support.tanukio@gmail.com</a>. Information voluntarily sent to support is used for troubleshooting and improving Tanukio and is retained only as reasonably necessary for those purposes. You may request deletion of material you sent by contacting the same email address.</p>
-
-<h2>9. Voluntary payment-notification diagnostic sharing</h2>
-<p>If a payment notification is not recognized, Tanukio can generate a strongly redacted diagnostic preview on your device. You can review and edit the preview before sharing it. Nothing is sent automatically.</p>
-
-<h2>10. Backup, export and sharing</h2>
-<p>When you create a backup or export, you choose where the resulting file is saved or which external application/service receives it. You can also choose to enable automatic backups and select their destination. A Tanukio backup may contain expenses, categories, budgets, warranties, learned rules, receipt images and PDF documents. If you save or share a backup through a third-party cloud storage, email or file-sharing service, that third party processes the file under its own privacy policy.</p>
-
-<h2>11. Advertising and purchases</h2>
-<p>The current public release does not display live third-party advertising and does not process live in-app purchases. If advertising or Google Play Billing is enabled in a future version, this policy and the Google Play Data Safety information will be updated before release.</p>
-
-<h2>12. Security</h2>
-<p>Tanukio limits automatic network transmission of financial and receipt content and uses platform/service HTTPS/TLS connections for supported online services. No software can guarantee absolute security, but the app is designed to keep core expense and receipt processing local and to minimize data sent to external services.</p>
-
-<h2>13. Retention and deletion</h2>
-<p>Local app data remains on your device until you delete it, clear the app's data or uninstall the app, subject to Android storage behavior and any backups/exports you created yourself. Temporary raw payment-notification candidates are held only in memory. Candidates older than approximately one hour are removed during the next cleanup described in section 3 or when the app process ends. Data processed by Google/Firebase services is retained according to the applicable Google/Firebase service terms and retention settings.</p>
-<p>For deletion of voluntary feedback previously sent to Tanukio support, contact <a href="mailto:support.tanukio@gmail.com">support.tanukio@gmail.com</a>.</p>
-
-<h2>14. Children</h2>
-<p>Tanukio is designed as a personal-finance utility for adults and is not directed to children.</p>
-
-<h2>15. Changes to this policy</h2>
-<p>This policy may be updated when Tanukio's features, service providers or data practices change. The “Last updated” date at the top will be revised when material changes are made.</p>
-
-<h2>16. Tanukio website</h2>
-<p>The Tanukio website is hosted on GitHub Pages; GitHub records visitors' IP addresses for security. The landing page may load fonts and an app screenshot from Google, which can receive network information such as your IP address and request or browser details when those resources load. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for information about their practices.</p>
-
-<hr>
-
-<h1 lang="sk">Zásady ochrany súkromia Tanukio</h1>
-<p lang="sk"><strong>Posledná aktualizácia:</strong> 22. decembra 2026</p>
-<p lang="sk">Tanukio je Android aplikácia na správu osobných výdavkov, bločkov a záruk. Základné údaje o výdavkoch, bločkoch, zárukách, kategóriách, rozpočtoch, poznámkach a nastaveniach sa ukladajú prednostne lokálne v zariadení. Tanukio nevyžaduje účet a neposkytuje vlastný cloudový účet.</p>
-<p lang="sk"><strong>Kontakt pre otázky o súkromí:</strong> <a href="mailto:support.tanukio@gmail.com">support.tanukio@gmail.com</a></p>
-
-<h2 lang="sk">Lokálne spracovanie bločkov</h2>
-<p lang="sk">Rozpoznávanie textu a skenovanie dokumentov je navrhnuté tak, aby prebiehalo v zariadení pomocou komponentov Google ML Kit. Obraz bločka alebo dokumentu a rozpoznávaný text sa kvôli samotnému rozpoznaniu neposielajú do Googlu. ML Kit a Google Play services však môžu spracovať obmedzené technické údaje o zariadení, aplikácii, inštalácii, používaní funkcií, výkone, chybách a verziách modelov/komponentov.</p>
-
-<h2 lang="sk">Voliteľné čítanie platobných upozornení</h2>
-<p lang="sk">Ak túto funkciu výslovne zapneš a udelíš Androidu prístup k upozorneniam, Tanukio môže čítať nové upozornenia podporovaných bánk, peňaženiek alebo správ podobných platbe, aby rozpoznalo možnú platbu. Upozornenia s jednorazovým prihlasovacím alebo platobným kódom sa ignorujú; ak má kód v texte už dokončená platba, kód sa pred prečítaním platby odstráni. Pôvodný text sa spracuje lokálne, neukladá sa do databázy výdavkov ani záloh a automaticky sa neodosiela. Nerozpoznané upozornenie podobné platbe môže zostať dočasne iba v pamäti, aby si mohol dobrovoľne vytvoriť diagnostiku. Záznamy staršie ako približne hodina sa odstránia pri prijatí ďalšieho takého záznamu alebo pri otvorení či opätovnom zobrazení príslušnej obrazovky nastavení. Do tohto vyčistenia alebo ukončenia procesu aplikácie môžu v pamäti zostať aj dlhšie.</p>
-
-<h2 lang="sk">Zoznam nainštalovaných aplikácií</h2>
-<p lang="sk">Aby si si mohol vybrať, ktoré aplikácie sú tvoje banky, Tanukio prečíta názvy, ikony a názvy balíkov aplikácií v zariadení, ktoré sa dajú otvoriť zo zoznamu aplikácií, a zobrazí ti ich. Zoznam sa číta iba vtedy, keď ho otvoríš. Tvoj výber bánk a peňaženiek sa ukladá iba v zariadení a nie je súčasťou záloh. Zoznam aplikácií ani tvoj výber sa nikdy neposielajú nám ani nikomu inému a nepoužívajú sa na analytiku ani reklamu. Po výbere číta Tanukio platby iba z vybraných aplikácií, z platieb Google Wallet zobrazených službami Google Play, ak si Google Wallet nevynechal, a zo známych bánk a peňaženiek, ktoré nainštaluješ neskôr. Ak výber preskočíš, Tanukio rozpoznáva platobné upozornenia automaticky.</p>
-
-<h2 lang="sk">Voliteľná analytika</h2>
-<p lang="sk">Firebase Analytics je pri novej inštalácii predvolene vypnutý, kým ho používateľ nepovolí. Po povolení môže Tanukio odosielať udalosti o používaní aplikácie, vybrané nastavenia, jazyk, technické údaje, identifikátor inštancie aplikácie a voliteľnú vekovú skupinu. Google môže z údajov o pripojení odvodiť aj približnú polohu. Do analytiky sa zámerne neposiela text bločka, suma, obchodník, produkt, fotografia, PDF obsah, poznámka, prezývka ani pôvodný obsah platobného upozornenia. Reklamné a personalizačné signály sú v aktuálnom release nastavení vypnuté.</p>
-
-<h2 lang="sk">Voliteľné meranie výkonu</h2>
-<p lang="sk">Keď zapneš voliteľnú analytiku používania, Tanukio zapne aj Firebase Performance Monitoring. Pri novej inštalácii je predvolene vypnutý a riadi sa tým istým nastavením ako analytika. Môže zhromažďovať údaje o výkone, napríklad čas rozpoznávania bločkov či spustenia aplikácie, a technické údaje, ako sú verzia aplikácie, údaje o zariadení a operačnom systéme, typ siete a identifikátory inštancie alebo inštalácie. Google môže na poskytovanie služby spracovať aj údaje o pripojení vrátane IP adresy.</p>
-<p lang="sk">Vlastné merania spracovania bločkov v Tanukio používajú pevné označenia a dĺžky trvania; sú navrhnuté tak, aby neobsahovali obrázky bločkov, rozpoznaný text, názvy obchodníkov ani sumy výdavkov.</p>
-
-<h2 lang="sk">Technické hlásenia pádov</h2>
-<p lang="sk">Tanukio používa Firebase Crashlytics na technické hlásenia o pádoch. Môže spracovať stack trace, stav aplikácie, technické údaje o aplikácii/zariadení a identifikátory inštalácie. Tanukio do Crashlytics zámerne nepridáva text bločkov, sumy, obchodníkov, fotografie, poznámky ani pôvodný obsah upozornení. Technické hlásenia sa ovládajú samostatne v nastaveniach súkromia a diagnostiky; v aktuálnej verejnej verzii sú pri novej inštalácii predvolene vypnuté a zapnú sa iba vtedy, keď ich používateľ výslovne povolí. Ak ich vypneš, Firebase túto zmenu uplatní pri ďalšom spustení aplikácie.</p>
-
-<h2 lang="sk">Firebase Remote Config a výmenné kurzy</h2>
-<p lang="sk">Tanukio načítava obmedzenú konfiguráciu z Firebase Remote Config po zapnutí voliteľnej analytiky. Firebase môže spracovať technické údaje o aplikácii a zariadení, jazyk, krajinu, časové pásmo a identifikátor inštalácie.</p>
-<p lang="sk">Keď je potrebný menový prepočet, Tanukio môže cez zabezpečené spojenie požiadať verejnú službu Európskej centrálnej banky o výmenné kurzy. Môže sa to stať aj pri obnovení existujúcich výdavkov v cudzej mene po spustení aplikácie alebo po zmene vybranej meny. Žiadosť obsahuje obdobie kurzov; pri historickom kurze môže súvisieť s dátumom výdavku. Obsah bločka, sumu, obchodníka, poznámky ani históriu výdavkov Tanukio ECB neposiela. Poskytovatelia siete a cieľový server môžu spracovať bežné údaje o pripojení.</p>
-
-<h2 lang="sk">Dobrovoľná spätná väzba OCR</h2>
-<p lang="sk">Nič sa neposiela automaticky. Ak sa rozhodneš odoslať spätnú väzbu na rozpoznávanie, aplikácia vytvorí balík a otvorí e-mail/zdieľanie. Balík môže obsahovať naučené pravidlá a OCR diagnostiku vrátane obchodníka, sumy, meny, dátumu, rozpoznaných hodnôt a OCR textu. Fotografie bločkov sa pridajú iba po tvojom výbere. Pred odoslaním je potrebné obsah skontrolovať, pretože bločky a OCR text môžu obsahovať osobné alebo platobné údaje.</p>
-
-<h2 lang="sk">Zálohy a export</h2>
-<p lang="sk">Pri zálohe alebo exporte používateľ sám vyberá miesto alebo externú aplikáciu/službu. Môže si tiež zapnúť automatické zálohy a vybrať ich umiestnenie. Záloha môže obsahovať výdavky, kategórie, rozpočty, záruky, naučené pravidlá, fotografie bločkov a PDF dokumenty. Externá služba potom spracúva súbor podľa vlastných pravidiel ochrany súkromia.</p>
-
-<h2 lang="sk">Reklamy a nákupy</h2>
-<p lang="sk">Aktuálna verejná verzia nezobrazuje živé reklamy tretích strán a nespracúva reálne nákupy v aplikácii.</p>
-
-<h2 lang="sk">Vymazanie údajov</h2>
-<p lang="sk">Lokálne údaje zostávajú v zariadení, kým ich používateľ neodstráni, nevymaže dáta aplikácie alebo aplikáciu neodinštaluje, s prihliadnutím na zálohy/exporty, ktoré si vytvoril sám. O vymazanie dobrovoľne odoslanej podpory alebo diagnostiky môžeš požiadať na <a href="mailto:support.tanukio@gmail.com">support.tanukio@gmail.com</a>.</p>
-
-<h2 lang="sk">Webová stránka Tanukio</h2>
-<p lang="sk">Webová stránka Tanukio je umiestnená na GitHub Pages; GitHub zaznamenáva IP adresy návštevníkov na bezpečnostné účely. Úvodná stránka môže načítať písmo a obrázok aplikácie od Googlu, ktorý pri načítaní môže dostať údaje o pripojení, napríklad IP adresu a informácie o požiadavke alebo prehliadači. Podrobnosti nájdeš v <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">zásadách GitHubu</a> a <a href="https://policies.google.com/privacy">zásadách Googlu</a>.</p>
-
-<h2 lang="sk">Deti</h2>
-<p lang="sk">Tanukio je navrhnuté ako nástroj osobných financií pre dospelých a nie je určené deťom.</p>
-</main>
-<footer><div><span>© 2026 Tanukio</span><nav aria-label="Legal links"><a href="app/">Home</a><a href="delete-data/">Data deletion</a><a href="mailto:support.tanukio@gmail.com">Contact</a></nav></div></footer>
+  <script src="play-link.js"></script>
+  <script src="stats.js" defer></script>
 </body>
 </html>
