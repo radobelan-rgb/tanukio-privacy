@@ -123,7 +123,7 @@ input[type=text]::placeholder { color: #8B8378; }
 .tabs button { min-height: 46px; background: var(--plum-up); border-radius: 10px; font-size: 14px; padding: 4px; color: #fff; }
 .tabs button[aria-pressed=true] { background: var(--paper); color: var(--ink); }
 .card { margin: 16px auto; height: 460px; display: grid; place-items: center; }
-.card img { display: block; max-width: 100%; max-height: 460px; border-radius: 10px; -webkit-touch-callout: default; user-select: auto; }
+.card img { display: block; outline: 2px solid var(--plum-line); max-width: 100%; max-height: 460px; border-radius: 10px; -webkit-touch-callout: default; user-select: auto; }
 .card.tall { height: auto; } .card.tall img { max-height: none; width: 74%; }
 .hide { display: flex; align-items: center; gap: 12px; min-height: 48px; justify-content: center; margin-bottom: 10px; }
 .hide input { width: 24px; height: 24px; accent-color: var(--shelf); }

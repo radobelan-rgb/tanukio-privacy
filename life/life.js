@@ -341,7 +341,7 @@
   // ---------- sharing ----------
   let kind = 'change', file = null, cardUrl = '';
   async function card(k) {
-    kind = k; file = null; $('sharemsg').textContent = ''; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.card === k)); document.querySelector('.card').classList.toggle('tall', k === 'full');
+    kind = k; file = null; $('sharemsg').textContent = ''; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.card === k)); document.querySelector('.card').classList.toggle('tall', k === 'full'); document.querySelector('.hide').hidden = k === 'change';
     try { await Promise.all([document.fonts.load('40px Dela'), document.fonts.load('40px Departure')]); } catch (e) { /* draw with the fallback font */ }
     const blob = await new Promise((r) => picture(k).toBlob(r, 'image/png')); if (kind !== k || !blob) return;
     file = new File([blob], 'my-life-receipt.png', { type: 'image/png' }); if (cardUrl) URL.revokeObjectURL(cardUrl); cardUrl = URL.createObjectURL(blob);
