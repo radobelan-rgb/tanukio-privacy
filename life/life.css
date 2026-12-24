@@ -71,7 +71,7 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border-radius: 
 .bill .opt[aria-pressed=true] small { color: var(--red); }
 .call p.fine { margin: -8px 0 12px; } .bill p.fine { margin: 0 0 10px; }
 form .tabs { margin-bottom: 10px; gap: 5px; grid-template-columns: repeat(4, 1fr); } form .tabs#aisles { grid-template-columns: repeat(6, auto); }
-form .tabs button { min-height: 42px; font-size: 13px; padding: 2px 4px; position: relative; } form .tabs i { position: absolute; top: -7px; right: -3px; min-width: 19px; padding: 0 4px; border-radius: 10px; background: var(--shelf); color: var(--plum); font: 13px/19px Departure, monospace; text-align: center; }
+form .tabs button { min-height: 42px; line-height: 1.15; font-size: 13px; padding: 2px 4px; position: relative; } form .tabs i { position: absolute; top: -7px; right: -3px; min-width: 19px; padding: 0 4px; border-radius: 10px; background: var(--shelf); color: var(--plum); font: 13px/19px Departure, monospace; text-align: center; }
 .nav:has(.done) { grid-template-columns: auto auto 1fr; } .nav .done { padding: 12px 14px; font-size: 17px; }
 .own { display: grid; grid-template-columns: 1fr 84px; gap: 8px; } .own .opt { grid-column: 1 / -1; } .own input { min-width: 0; font-size: 18px; } #ownm { text-align: right; padding: 0 12px; }
 .swap { margin: 0 auto 6px; }

@@ -21,7 +21,7 @@
   // Average years left at a given age, both sexes, rounded.
   const LEFT_EU = [[18, 64], [20, 62], [30, 52], [40, 42.5], [50, 33], [60, 24.5], [70, 16.5], [80, 9.5], [90, 4.5], [99, 2.5]];
   const LEFT_US = [[18, 61], [20, 59], [30, 50], [40, 41], [50, 32], [60, 23.5], [70, 16], [80, 9], [90, 4.5], [99, 2.5]];
-  const AISLES = globalThis.LIFE_ITEMS, OWN = 'Yours', DRINKS = { Coffee: ['coffee', 'coffees', [3.5, 3.6, 5]], Tea: ['tea', 'teas', [2.8, 2.8, 4]], Energy: ['energy drink', 'energy drinks', [2, 1.8, 3]], Cola: ['cola', 'colas', [2.2, 2, 2.5]] };
+  const AISLES = globalThis.LIFE_ITEMS, OWN = 'Yours', DRINKS = { Coffee: ['coffee', 'coffees', [3.5, 3.6, 5]], Tea: ['tea', 'teas', [2.8, 2.8, 4]], 'Energy drink': ['energy drink', 'energy drinks', [2, 1.8, 3]], Cola: ['cola', 'colas', [2.2, 2, 2.5]] };
 
   const fresh = () => ({ age: 30, cur: /^en-GB/i.test(lang) ? '£' : US ? '$' : '€', coffee: null, home: '', rent: null, since: null, phone: null, drink: 'Coffee', bill: {}, own: [], name: '' });
   let A = fresh(), step = 0, hideMoney = false;
