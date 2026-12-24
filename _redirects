@@ -1,0 +1,5 @@
+# Cloudflare Pages only (GitHub Pages ignores this file). Old landing page addresses.
+/app            /               301
+/app/           /               301
+/app/:lang/     /:lang/         301
+/index.html     /               301

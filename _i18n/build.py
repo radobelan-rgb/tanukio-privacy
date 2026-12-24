@@ -3,7 +3,8 @@
     python _i18n/build.py                 # pages only
     python _i18n/build.py --shots DIR     # pages + screenshots from DIR/<lang>/NN-*.png
 
-English is the default and lives at /app/. Every other language lives at /app/<lang>/.
+English is the default and lives at /. Every other language lives at /<lang>/.
+The old /app/ addresses (GitHub Pages) are kept as small redirect pages, see LEGACY_APP.
 Texts are in _i18n/strings/<lang>.json; the page layout is _i18n/template.html.
 Jekyll skips folders that start with "_", so this folder is not published.
 """
@@ -14,8 +15,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP = ROOT / "app"
-SITE = "https://radobelan-rgb.github.io/tanukio-privacy/app/"
+APP = ROOT
+SITE = "https://tanukio.app/"
+LEGACY_HOST = "radobelan-rgb.github.io"
 LANGS = ["en", "sk", "cs", "de", "es", "fr", "hu", "it", "pl", "tr"]
 DEFAULT = "en"
 SHOTS = ["01-dnes", "02-pridat", "03-blocek", "04-historia", "05-prehlady", "06-rozpocet", "07-doklady", "08-nastavenia"]
@@ -46,6 +48,37 @@ REDIRECT = """  <script>
 """
 
 
+# Old GitHub Pages addresses move to tanukio.app with the same query string (utm_*) and #hash.
+# On the old host the English page sits where the privacy policy used to be (/tanukio-privacy/),
+# so that address goes to the privacy policy.
+LEGACY = """  <script>
+  if (location.hostname === '%s') location.replace('%s' + location.search + location.hash);
+  </script>
+"""
+
+# /app/ and /app/<lang>/ were the landing page on GitHub Pages (Instagram ad, bio links).
+LEGACY_APP = """<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<title>Tanukio</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{target}">
+<script>location.replace('{target}' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body><p><a href="{target}">Tanukio</a></p></body>
+</html>
+"""
+
+
+def build_legacy_app():
+    for lang in LANGS:
+        out = ROOT / "app" / ("" if lang == DEFAULT else lang) / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(LEGACY_APP.format(lang=lang, target=url(lang)), encoding="utf-8", newline="\n")
+
+
 def url(lang):
     return SITE if lang == DEFAULT else f"{SITE}{lang}/"
 
@@ -73,7 +106,8 @@ def build_page(lang, s, names):
     values.update(
         lang=lang, base=base, url=url(lang), alternates=alternates, shots=shots, faq=faq,
         switcher=switcher, play_button=play_button(s),
-        redirect=REDIRECT % json.dumps([l for l in LANGS if l != DEFAULT]) if lang == DEFAULT else "",
+        redirect=(LEGACY % (LEGACY_HOST, SITE + "privacy/") + REDIRECT % json.dumps([l for l in LANGS if l != DEFAULT]))
+        if lang == DEFAULT else "",
     )
     page = (ROOT / "_i18n" / "template.html").read_text(encoding="utf-8")
 
@@ -106,8 +140,8 @@ def build_sitemap():
     links = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l)}"/>' for l in LANGS)
     for l in LANGS:
         lines.append(f'  <url><loc>{url(l)}</loc>{links}</url>')
-    lines.append('  <url><loc>https://radobelan-rgb.github.io/tanukio-privacy/</loc></url>')
-    lines.append('  <url><loc>https://radobelan-rgb.github.io/tanukio-privacy/delete-data/</loc></url>')
+    lines.append(f'  <url><loc>{SITE}privacy/</loc></url>')
+    lines.append(f'  <url><loc>{SITE}delete-data/</loc></url>')
     lines.append('</urlset>')
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
@@ -124,6 +158,7 @@ def main():
         if len(strings[l]["shots"]) != len(SHOTS):
             raise SystemExit(f"{l}: needs {len(SHOTS)} shot captions")
         print(build_page(l, strings[l], names).relative_to(ROOT))
+    build_legacy_app()
     build_sitemap()
 
 
