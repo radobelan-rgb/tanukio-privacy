@@ -133,6 +133,19 @@
     cards.appendChild(card(all.i, 'Chce appku na iPhone', 'stlačili „Chcem ho na iPhone“ (z ' + iosV + ' návštev z iPhonu)'));
     out.appendChild(cards);
 
+    var life = {};
+    rows.forEach(function (r) { life[r.event] = (life[r.event] || 0) + r.n; });
+    if (life.life_view) {
+      out.appendChild(el('h2', 'Print your life (tanukio.app/life)'));
+      out.appendChild(el('p', 'Tieto otvorenia sa do návštev hore nerátajú. Kliky na Google Play a „Chcem ho na iPhone“ z tejto stránky v číslach hore sú.', 'note'));
+      var lc = el('div', null, 'cards');
+      lc.appendChild(card(life.life_view, 'Otvorilo stránku'));
+      lc.appendChild(card(life.life_start || 0, 'Začalo odpovedať', pct(life.life_start || 0, life.life_view) + ' z otvorení'));
+      lc.appendChild(card(life.life_print || 0, 'Vytlačilo bloček', pct(life.life_print || 0, life.life_start || 0) + ' z tých, čo začali'));
+      lc.appendChild(card(life.life_share || 0, 'Stlačilo zdieľať', pct(life.life_share || 0, life.life_print || 0) + ' z vytlačených'));
+      out.appendChild(lc);
+    }
+
     var bySrc = group(rows, label);
     out.appendChild(table('Odkiaľ ľudia prišli', null, ['Zdroj', 'Návštevy', 'Kliky na Play', 'Úspešnosť'],
       Object.keys(bySrc).map(function (k) { var g = bySrc[k]; return [k, g.v, g.c, pct(g.c, g.v)]; })

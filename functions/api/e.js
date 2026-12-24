@@ -3,7 +3,7 @@
 // and for views without utm tags the domain of the referring site (table refs).
 // Not stored: IP address, full user agent, cookies or any identifier.
 const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|meta-externalagent|whatsapp|telegram|curl|wget|python|okhttp|java\//i;
-const EVENTS = new Set(['view', 'play_click', 'ios_interest']);
+const EVENTS = new Set(['view', 'play_click', 'ios_interest', 'life_view', 'life_start', 'life_print', 'life_share']);
 
 const clean = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60);
 
