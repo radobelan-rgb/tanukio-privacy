@@ -76,7 +76,8 @@ input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border-radius: 
 form .tabs { margin-bottom: 10px; gap: 5px; grid-template-columns: repeat(4, 1fr); } form .tabs#aisles { grid-template-columns: repeat(6, auto); }
 form .tabs button { min-height: 42px; line-height: 1.15; font-size: 13px; padding: 2px 4px; position: relative; } form .tabs i { position: absolute; top: -7px; right: -3px; min-width: 19px; padding: 0 4px; border-radius: 10px; background: var(--shelf); color: var(--plum); font: 13px/19px Departure, monospace; text-align: center; }
 .nav:has(.done) { grid-template-columns: auto auto 1fr; } .nav .done { padding: 12px 14px; font-size: 17px; }
-.own { display: grid; grid-template-columns: 1fr 84px; gap: 8px; } .own .opt { grid-column: 1 / -1; } .own input { min-width: 0; font-size: 18px; } #ownm { text-align: right; padding: 0 12px; }
+.own { display: grid; grid-template-columns: 1fr 116px; gap: 8px; } .own .opt { grid-column: 1 / -1; } .own input { min-width: 0; font-size: 18px; } #ownm { text-align: right; padding: 0 12px; }
+.twice { position: absolute; right: 0; top: -40px; font-size: 12px; line-height: 1.2; text-align: right; color: #C6BDDD; } .body { position: relative; } .drink .body p.fine { margin: 0 0 6px; }
 .swap { margin: 0 auto 6px; }
 input[type=text] { width: 100%; height: 60px; padding: 0 16px; font-size: 22px; background: var(--paper); color: var(--ink); border: 0; border-radius: 10px; }
 input[type=text]::placeholder { color: #8B8378; }
@@ -127,12 +128,12 @@ input[type=text]::placeholder { color: #8B8378; }
 @keyframes drop { from { transform: translateY(-40px) rotate(-2.5deg); } }
 .after { padding: 0 8px; }
 .after h2 { font-size: 28px; margin-bottom: 12px; text-wrap: balance; }
-.after > div { margin-top: 58px; }
+.after > div { margin-top: 58px; } .after > .sharebox { margin-top: 0; } .sharebox h2 { font-size: 25px; } .whole { font-size: 25px; margin: 44px 8px 14px; }
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .tabs button { min-height: 46px; background: var(--plum-up); border-radius: 10px; font-size: 14px; padding: 4px; color: #fff; }
 .tabs button[aria-pressed=true] { background: var(--paper); color: var(--ink); }
-.card { margin: 16px auto; height: 460px; display: grid; place-items: center; }
-.card img { display: block; outline: 2px solid var(--plum-line); max-width: 100%; max-height: 460px; border-radius: 10px; -webkit-touch-callout: default; user-select: auto; }
+.card { --h: clamp(270px, calc(100vh - 270px), 520px); margin: 14px auto; height: var(--h); display: grid; place-items: center; }
+.card img { display: block; outline: 2px solid var(--plum-line); max-width: 100%; max-height: var(--h); border-radius: 10px; -webkit-touch-callout: default; user-select: auto; }
 .card.tall { height: auto; } .card.tall img { max-height: none; width: 74%; }
 .hide { display: flex; align-items: center; gap: 12px; min-height: 48px; justify-content: center; margin-bottom: 10px; }
 .hide input { width: 24px; height: 24px; accent-color: var(--shelf); }

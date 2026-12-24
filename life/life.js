@@ -21,7 +21,7 @@
   // Average years left at a given age, both sexes, rounded.
   const LEFT_EU = [[18, 64], [20, 62], [30, 52], [40, 42.5], [50, 33], [60, 24.5], [70, 16.5], [80, 9.5], [90, 4.5], [99, 2.5]];
   const LEFT_US = [[18, 61], [20, 59], [30, 50], [40, 41], [50, 32], [60, 23.5], [70, 16], [80, 9], [90, 4.5], [99, 2.5]];
-  const AISLES = globalThis.LIFE_ITEMS, OWN = '+ Own', DRINKS = { Coffee: ['coffee', 'coffees', [3.5, 3.6, 5]], Tea: ['tea', 'teas', [2.8, 2.8, 4]], 'Energy drink': ['energy drink', 'energy drinks', [2, 1.8, 3]], Cola: ['cola', 'colas', [2.2, 2, 2.5]] };
+  const AISLES = globalThis.LIFE_ITEMS, OWN = '+ Own', DRINKS = { Coffee: ['coffee', 'coffees', [2, 2, 3]], Tea: ['tea', 'teas', [1.2, 1.2, 1.8]], 'Energy drink': ['energy drink', 'energy drinks', [2, 1.8, 3]], Cola: ['cola', 'colas', [2.2, 2, 2.5]] };
 
   const fresh = () => ({ age: 30, cur: /^en-GB/i.test(lang) ? '£' : US ? '$' : '€', coffee: null, home: '', rent: null, since: null, phone: null, drink: 'Coffee', bill: {}, own: [], name: '' });
   let A = fresh(), step = 0, hideMoney = false;
@@ -39,10 +39,10 @@
 
   // One receipt line for an item from items.js; lv is 0 (some) or 1 (lots).
   function line(q, lv) {
-    const base = { k: 'r', n: q.note[lv], w: 8 };
+    const base = { k: 'r', n: q.note[lv], w: q.quiet && lv ? 0 : 8 }; // quiet: never picked for the shared picture
     if (q.free) return Object.assign(base, { l: q.l[lv], r: q.r, m: q.r ? undefined : 0, free: true });
     const i = CUR[A.cur].i, n = q.y ? Math.max(1, since(q.from, q.cap)) * q.y[lv] : q.f[lv], p = q.p2 ? q.p2[lv][i] : q.p[i];
-    return Object.assign(base, { l: q.l ? q.l[lv] : rows(n, ...q.u), m: n * p });
+    return Object.assign(base, { l: q.l ? q.l[lv] : rows(n, ...(q.u2 ? q.u2[lv] : q.u)), m: n * p });
   }
 
   // ---------- the receipt: one list of lines, used by the page and by the pictures ----------
@@ -56,10 +56,10 @@
     const D = DRINKS[A.drink];
     if (coffees()) pay(rows(coffees(), D[0], D[1]), coffees() * D[2][P.i], A.coffee >= 5 ? 'Please see a doctor' : 'And still tired', 7);
     if (A.home === 'pay' && homeYears()) {
-      pay(rows(homeYears() * 12, 'month of home', 'months of home'), homeYears() * 12 * A.rent, 'Tap still drips', 9);
-      pay(rows(homeYears() * 52, 'weekly shop', 'weekly shops'), homeYears() * 52 * P.shop, 'Went in for milk', 3);
+      pay(rows(homeYears() * 12, 'home payment', 'home payments'), homeYears() * 12 * A.rent, 'Tap still drips', 9);
+      pay(rows(homeYears() * 52, 'weekly shop', 'weekly shops'), homeYears() * 52 * P.shop, 'Only needed milk', 3);
     } else if (A.home === 'parents') {
-      free("1 room at parents'", 'Tab still open', 8);
+      free("1 room at parents'", 'Bill still open', 8);
     }
     for (const [aisle, list] of AISLES) {
       const got = list.filter((q) => B[q.id]); if (got.length) items.push({ k: 'dept', l: aisle, w: -1 });
@@ -71,19 +71,19 @@
     free('1 thing you said in ' + (YEAR - A.age + 15), 'Replayed nightly', 6, 'Overdue');
     if (A.phone && phoneYears()) free(yrs(phoneYears()) + ' years on your phone', 'Day and night, back to back', 5);
     free(yrs(A.age / 3) + ' years asleep', 'Best value on this receipt', 4);
-    free(num(days()) + ' sunsets', 'Most not collected', 5);
+    free(num(days()) + ' sunsets', 'Most not watched', 5);
     pay('1 bag for life', 0.1, '', 0);
-    if (A.name) free('1 call to ' + A.name, 'Paid. Not collected', 20);
+    if (A.name) free('1 call to ' + A.name, 'Paid. Not used yet', 20);
 
     const total = items.reduce((s, i) => s + (i.m || 0), 0);
     const sat = Math.round(yearsLeft() * 365.25 / 7), lost = Math.round(sat * (A.phone || 0) / 16);
     const d = new Date(), two = (n) => String(n).padStart(2, '0');
     const M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getMonth()];
     L.push({ k: 'logo', l: 'LIFE' }, { k: 'c', l: 'One per customer' }, { k: 'c', l: 'No refunds' }, { k: 'rule' },
-      { k: 'p', l: d.getDate() + ' ' + M + ' ' + d.getFullYear() + ' ' + two(d.getHours()) + ':' + two(d.getMinutes()), r: 'Till 1' },
+      { k: 'p', l: d.getDate() + ' ' + M + ' ' + d.getFullYear() + ' ' + two(d.getHours()) + ':' + two(d.getMinutes()), r: 'Checkout 1' },
       { k: 'p', l: 'Served by Tanuki', r: 'Customer, ' + A.age }, { k: 'rule' });
     L.push(...items, { k: 'rule' }, { k: 't', l: 'Total so far', m: total }, { k: 'p', l: 'Paid with', r: num(days()) + ' days' });
-    const change = [{ k: 'gap' }, { k: 'rule' }, { k: 'big1', l: 'Change due' }, { k: 'huge', l: num(sat) }, { k: 'huge2', l: 'Saturdays' }];
+    const change = [{ k: 'gap' }, { k: 'rule' }, { k: 'big1', l: 'Change due' }, { k: 'huge', l: num(sat) }, { k: 'huge2', l: 'Saturdays' }, { k: 'c', l: 'left in your life' }, { k: 'rule' }];
     if (lost) change.push({ k: 'p', l: 'Awake, but on phone', r: '−' + num(lost) }, { k: 'p', l: 'Left to spend', r: num(sat - lost) });
     change.push({ k: 'big1', l: 'Please count your change before leaving the counter.' }, { k: 'rule' }, { k: 'bar' }, { k: 'c', l: 'tanukio.app/life' });
     return { lines: L, change, items, total, sat, lost };
@@ -168,12 +168,12 @@
       c.fillStyle = '#2B2440'; c.font = '54px Dela'; c.textAlign = 'left'; c.fillText('Print yours:', 70, 1650); c.font = '42px Departure'; c.fillText('tanukio.app/life', 70, 1715);
     } else {
       c.fillStyle = '#2B2440'; c.fillRect(0, 0, 1080, 1920);
-      const lines = [{ k: 'big1', l: 'Change due' }, { k: 'huge', l: num(d.sat) }, { k: 'huge2', l: 'Saturdays' }, { k: 'rule' }];
+      const lines = [{ k: 'big1', l: 'Change due' }, { k: 'huge', l: num(d.sat) }, { k: 'huge2', l: 'Saturdays' }, { k: 'c', l: 'left in my life' }, { k: 'rule' }];
       if (d.lost) lines.push({ k: 'p', l: 'Awake, but on phone', r: '−' + num(d.lost) }, { k: 'p', l: 'Left to spend', r: num(d.sat - d.lost) }, { k: 'rule' });
-      if (A.name) lines.push({ k: 'r', l: '1 call to ' + A.name, m: 0, n: 'Paid. Not collected', free: true });
-      lines.push({ k: 'big1', l: 'Please count your change before leaving the counter.' });
+      if (A.name) lines.push({ k: 'r', l: '1 call to ' + A.name, m: 0, n: 'Paid. Not used yet', free: true });
+      lines.push({ k: 'big1', l: 'How many do you have?' });
       const h = paint(c, lines, 0, 0, 860, 42, true) + 42 * 2.6, y = 1390 - h;
-      Ch.tanukiNovy(c, { x: 540, y: 2062, s: 0.94, expr: 'proud', pose: 'neutral', turn: 0 });
+      Ch.tanukiNovy(c, { x: 540, y: 2062, s: 0.94, expr: 'confident', pose: 'neutral', turn: 0 });
       c.fillStyle = '#5E5480'; c.fillRect(0, 1730, 1080, 16); c.fillStyle = '#3B3350'; c.fillRect(0, 1746, 1080, 174);
       sheet(c, lines, 110, Math.max(200, y - 160), 860, 42);
       c.fillStyle = '#fff'; c.font = '46px Departure'; c.textAlign = 'center'; c.fillText('tanukio.app/life', 540, 1850);
@@ -262,7 +262,7 @@
         f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.age = Math.max(18, Math.min(99, A.age + +b.dataset.d)); press(); up(); });
         f.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { A.cur = b.dataset.c; A.rent = null; press(); up(); }); up();
       }, after: () => [`${num(days())} days old. No warranty left.`, 'confident'] },
-    { title: 'What keeps you awake?', cls: 'drink', html: () => `<div class="tabs six">${Object.keys(DRINKS).map((k) => `<button type="button" data-d="${k}">${k}</button>`).join('')}</div>` + picks(COFFEE, A.coffee), ok: () => A.coffee !== null,
+    { title: 'What keeps you awake?', cls: 'drink', html: () => `<p class="fine">My drink</p><div class="tabs six">${Object.keys(DRINKS).map((k) => `<button type="button" data-d="${k}">${k}</button>`).join('')}</div><p class="fine">How many?</p>` + picks(COFFEE, A.coffee), ok: () => A.coffee !== null,
       wire(f) { const up = () => f.querySelectorAll('[data-d]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.d === A.drink)); up(); f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.drink = b.dataset.d; press(); up(); quick(); }); choose(f, (v) => { A.coffee = v; }); },
       after: () => { const n = coffees(), tubs = Math.round(n * 0.25 / 150), w = num(n) + ' ' + DRINKS[A.drink][1]; return !n ? ['Nothing? I don’t trust you, but fine.', 'sly'] : n < 600 ? [`${w}. Not even one bathtub. Yet.`, 'confident'] : [`${w}. That is ${tubs > 1 ? tubs + ' bathtubs' : 'one bathtub'} full.`, 'realization']; } },
     { title: 'Rent or mortgage?', html: () => `<div class="opts"><button type="button" class="opt" data-v="pay">I pay for it</button><button type="button" class="opt" data-v="parents">I’m at my parents’</button></div><div id="pay"><div class="big"><button type="button" class="step" data-d="-50" aria-label="Less">−</button><output class="money" id="v"></output><button type="button" class="step" data-d="50" aria-label="More">+</button></div><input type="range" id="r" min="0" step="50" aria-label="Your share of rent or mortgage per month"><div class="row2"><span>Paying since age</span><div class="mini"><button type="button" class="step" data-s="-1" aria-label="Earlier">−</button><output id="s"></output><button type="button" class="step" data-s="1" aria-label="Later">+</button></div></div></div>`,
@@ -276,7 +276,7 @@
       }, after: () => (A.home === 'pay' && homeYears() * A.rent ? [`${cash(homeYears() * 12 * A.rent)}. And the tap still drips.`, 'disappointed'] : ['Free room, free fridge. Say thanks tonight.', 'sly']) },
     { title: 'Phone hours a day?', cls: 'drink', html: () => picks(PHONE, A.phone), wire: (f) => choose(f, (v) => { A.phone = v; }), ok: () => A.phone !== null,
       after: () => [phoneYears() >= 1 ? `${yrs(phoneYears())} years on your phone. Now tap things you’ve had. Tap twice for a lot.` : 'Now tap things you’ve had. Tap twice for a lot.', 'deadpan'] },
-    { title: 'What’s in your life?', cls: 'bill', html: () => '<div class="tabs six" id="aisles"></div><div id="shelf"></div>', wire: wireShelf, go: () => { if (aisle < AISLES.length) { aisle++; ask(); return true; } return false; },
+    { title: 'What’s in your life?', cls: 'bill', html: () => '<span class="twice">tap twice<br>for a lot</span><div class="tabs six" id="aisles"></div><div id="shelf"></div>', wire: wireShelf, go: () => { if (aisle < AISLES.length) { aisle++; ask(); return true; } return false; },
       after: () => { const n = Object.values(A.bill).filter(Boolean).length + A.own.length; return n > 14 ? [`${n} items. I’ll need more paper.`, 'realization'] : n ? ['I’ve seen worse. Not today, though.', 'sly'] : ['Nothing? It’s just the two of us here.', 'sly']; } },
     { title: 'Who should you call?', cls: 'call', html: () => `<p class="fine">The one you keep meaning to. Or leave it empty.</p><input type="text" id="name" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Name" placeholder="Name"><div class="names">${[MUM, 'Dad', 'Grandma', 'An old friend'].map((n) => `<button type="button" class="opt" data-n="${n}">${n}</button>`).join('')}</div>`,
       wire(f) { const i = f.querySelector('#name'); i.value = A.name; i.oninput = () => { A.name = i.value.trim().slice(0, 14); }; f.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { i.value = A.name = b.dataset.n; press(); }); } },
@@ -298,7 +298,7 @@
       });
       return;
     }
-    shelf.innerHTML = '<p class="fine">Something only you would have on there.</p><div class="own"><input type="text" id="ownl" maxlength="22" autocomplete="off" placeholder="1 bad perm" aria-label="Your own item"><input type="text" id="ownm" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="0" aria-label="Price"><button type="button" class="opt" id="ownadd">Add</button></div><div class="names" id="ownlist"></div>';
+    shelf.innerHTML = '<p class="fine">Something only you would have on there.</p><div class="own"><input type="text" id="ownl" maxlength="22" autocomplete="off" placeholder="1 bad haircut" aria-label="Your own item"><input type="text" id="ownm" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="0" aria-label="Price"><button type="button" class="opt" id="ownadd">Add</button></div><div class="names" id="ownlist"></div>';
     const l = shelf.querySelector('#ownl'), m = shelf.querySelector('#ownm');
     const list = () => { const box = shelf.querySelector('#ownlist'); box.innerHTML = ''; A.own.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-label', 'Remove ' + o.l); b.textContent = o.l + ' ×'; b.onclick = () => { A.own.splice(i, 1); list(); head(); quick(); }; box.appendChild(b); }); shelf.querySelector('.own').hidden = A.own.length >= 4; };
     addOwn = () => { const t = l.value.trim(); if (!t || A.own.length >= 4) return false; A.own.push({ l: t.slice(0, 22), m: Math.min(9999999, +m.value.replace(/[^0-9]/g, '') || 0) }); l.value = m.value = ''; beep(); say(`${t}. I won’t ask.`, 'realization'); list(); head(); quick(); return true; };
@@ -361,7 +361,7 @@
     body.classList.add('dusk'); stage('done'); scrollTo(0, 0); zip(0.25); $('doneh').focus({ preventScroll: true });
     $('callbox').hidden = !A.name; const friend = /^an old friend$/i.test(A.name), who = friend ? 'your old friend' : A.name;
     $('callh').textContent = `Now call ${who}.`; $('callbtn').textContent = 'Or start with a text';
-    $('callbtn').href = 'sms:?&body=' + encodeURIComponent('I just printed my life as a receipt and you’re on it. Can I call you? (tanukio.app/life)');
+    $('callbtn').href = 'sms:?&body=' + encodeURIComponent(`I have about ${num(d.sat)} Saturdays left. I’d like to spend one with you. (tanukio.app/life)`);
     maths(); card('change');
   }
 
@@ -389,7 +389,7 @@
   function maths() {
     const P = CUR[A.cur], c = A.cur, li = [
       'It’s an estimate at today’s prices, not your accounts. Items marked ' + c + '0.00 are not in the total.',
-      `${A.drink} ${c}${DRINKS[A.drink][2][P.i].toFixed(2)} since age 16. Weekly shop ${c}${P.shop} for as long as you’ve paid for home.`,
+      `${A.drink} ${c}${DRINKS[A.drink][2][P.i].toFixed(2)} since age 16, some made at home, some bought. Weekly shop ${c}${P.shop} for as long as you’ve paid for home.`,
       ...AISLES.flatMap((a) => a[1]).filter((q) => A.bill[q.id] && !q.free).map((q) => { const lv = A.bill[q.id] - 1, p = q.p2 ? q.p2[lv][P.i] : q.p[P.i]; return `${q.t}: ${c}${p % 1 ? p.toFixed(2) : num(p)} each, ${q.how[lv]}` + (q.y ? `, from age ${q.from}${q.cap ? `, for ${q.cap} years at most` : ''}` : '') + '.'; }),
       'Phone time counts from age 12, or from 2012. Sleep is a third of your life.',
       'Saturdays left come from rounded averages for your age (US if you pay in $, otherwise EU). Nobody knows your real number, me included.',
