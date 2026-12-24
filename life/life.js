@@ -212,7 +212,7 @@
   function shelves(c) {
     // things you can buy in a life, as shapes on the shelves behind the till
     c.fillStyle = SHELF; c.strokeStyle = SHELF; c.lineWidth = 6; c.lineCap = c.lineJoin = 'round';
-    c.fillRect(-60, 92, 520, 7); c.fillRect(-60, 190, 520, 7);
+    c.fillRect(-300, 92, 1100, 7); c.fillRect(-300, 190, 1100, 7);
     c.fillRect(14, 58, 26, 34); c.beginPath(); c.arc(42, 73, 9, -1.4, 1.4); c.stroke(); // mug
     c.beginPath(); c.moveTo(226, 92); c.lineTo(226, 62); c.lineTo(250, 40); c.lineTo(274, 62); c.lineTo(274, 92); c.fill(); // house
     c.beginPath(); c.arc(306, 77, 12, 0, 7); c.stroke(); c.beginPath(); c.moveTo(297, 58); c.lineTo(315, 58); c.lineTo(306, 68); c.fill(); // ring
@@ -221,7 +221,10 @@
     c.beginPath(); c.arc(20, 172, 14, 0, 7); c.arc(20, 172, 14, 0, 7); c.stroke(); c.beginPath(); c.arc(62, 172, 14, 0, 7); c.moveTo(20, 172); c.lineTo(34, 146); c.lineTo(54, 146); c.lineTo(62, 172); c.moveTo(34, 146); c.lineTo(42, 172); c.lineTo(54, 146); c.stroke(); // bicycle
   }
   function scene(t) {
-    const cv = $('scene'), c = fitCanvas(cv), k = Math.min(cv.width / 400, cv.height / 268); if (!k) return; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(k, 0, 0, k, (cv.width - 400 * k) / 2, cv.height - 268 * k); shelves(c);
+    const cv = $('scene'), c = fitCanvas(cv), k = Math.min(cv.width / 400, cv.height / 268); if (!k) return; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); const asking = body.dataset.stage === 'ask', left = asking ? -30 * k : (cv.width - 400 * k) / 2; c.setTransform(k, 0, 0, k, left, cv.height - 268 * k); shelves(c);
+    if (asking) { // the speech bubble sits above the till, next to Tanuki
+      const u = k * cv.clientWidth / cv.width, st = $('say').style, a = Math.round(192 * u) + 'px', b = Math.round(156 * u) + 'px'; if (st.left !== a || st.bottom !== b) { st.left = a; st.bottom = b; st.height = Math.min(84, cv.clientHeight - 156 * u - 8) + 'px'; fitSay(); }
+    }
     const br = calm ? 0 : Math.sin(t / 900), bl = !calm && t % 3900 < 130 ? 1 : 0;
     Ch.tanukiNovy(c, { x: 138, y: 318 + br * 0.8, s: 0.405, expr: mood.expr, pose: mood.pose, look: mood.look, lookY: body.dataset.stage === 'intro' ? 0 : 0.35, blink: bl, turn: 0.1, headRot: br * 0.008, tail: calm ? 0 : Math.sin(t / 700) * 0.25 });
     // till
@@ -244,7 +247,8 @@
   }
 
   // ---------- questions ----------
-  const say = (s, expr) => { $('say').textContent = s; if (expr) mood.expr = expr; };
+  function fitSay() { const e = $('say'); let z = 14; do e.style.fontSize = z + 'px'; while (e.scrollHeight > e.clientHeight && --z > 10); }
+  const say = (s, expr) => { $('say').textContent = s; fitSay(); if (expr) mood.expr = expr; };
   const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
   const quick = () => { try { tally = build().total; } catch (e) { /* not enough answers yet */ } };
   const press = () => { tone(740, 0.07, 0.07); if (navigator.vibrate) navigator.vibrate(6); };
@@ -258,23 +262,23 @@
         f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.age = Math.max(18, Math.min(99, A.age + +b.dataset.d)); press(); up(); });
         f.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { A.cur = b.dataset.c; A.rent = null; press(); up(); }); up();
       }, after: () => [`${num(days())} days old. No warranty left.`, 'confident'] },
-    { title: 'What keeps you awake?', html: () => `<div class="tabs six">${Object.keys(DRINKS).map((k) => `<button type="button" data-d="${k}">${k}</button>`).join('')}</div>` + picks(COFFEE, A.coffee), ok: () => A.coffee !== null,
+    { title: 'What keeps you awake?', cls: 'drink', html: () => `<div class="tabs six">${Object.keys(DRINKS).map((k) => `<button type="button" data-d="${k}">${k}</button>`).join('')}</div>` + picks(COFFEE, A.coffee), ok: () => A.coffee !== null,
       wire(f) { const up = () => f.querySelectorAll('[data-d]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.d === A.drink)); up(); f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.drink = b.dataset.d; press(); up(); quick(); }); choose(f, (v) => { A.coffee = v; }); },
       after: () => { const n = coffees(), tubs = Math.round(n * 0.25 / 150), w = num(n) + ' ' + DRINKS[A.drink][1]; return !n ? ['Nothing? I don’t trust you, but fine.', 'sly'] : n < 600 ? [`${w}. Not even one bathtub. Yet.`, 'confident'] : [`${w}. That is ${tubs > 1 ? tubs + ' bathtubs' : 'one bathtub'} full.`, 'realization']; } },
-    { title: 'Rent or mortgage?', html: () => `<div class="opts"><button type="button" class="opt" data-v="pay">I pay for it</button><button type="button" class="opt" data-v="parents">I’m at my parents’</button></div><div id="pay" style="margin-top:16px"><div class="big"><button type="button" class="step" data-d="-50" aria-label="Less">−</button><output class="money" id="v"></output><button type="button" class="step" data-d="50" aria-label="More">+</button></div><input type="range" id="r" min="0" step="50" aria-label="Your share of rent or mortgage per month"><div class="row2"><span>Paying since age</span><div class="mini"><button type="button" class="step" data-s="-1" aria-label="Earlier">−</button><output id="s"></output><button type="button" class="step" data-s="1" aria-label="Later">+</button></div></div></div>`,
+    { title: 'Rent or mortgage?', html: () => `<div class="opts"><button type="button" class="opt" data-v="pay">I pay for it</button><button type="button" class="opt" data-v="parents">I’m at my parents’</button></div><div id="pay"><div class="big"><button type="button" class="step" data-d="-50" aria-label="Less">−</button><output class="money" id="v"></output><button type="button" class="step" data-d="50" aria-label="More">+</button></div><input type="range" id="r" min="0" step="50" aria-label="Your share of rent or mortgage per month"><div class="row2"><span>Paying since age</span><div class="mini"><button type="button" class="step" data-s="-1" aria-label="Earlier">−</button><output id="s"></output><button type="button" class="step" data-s="1" aria-label="Later">+</button></div></div></div>`,
       wire(f) {
         const P = CUR[A.cur]; A.home = A.home || 'pay'; if (A.rent === null) A.rent = P.rent; A.since = Math.min(A.since || Math.min(24, A.age - 1), A.age);
-        const up = () => { f.querySelector('#v').innerHTML = cash(A.rent) + '<small>a month</small>'; f.querySelector('#r').max = P.max; f.querySelector('#r').value = A.rent; f.querySelector('#s').textContent = A.since; f.querySelector('#pay').hidden = A.home !== 'pay'; f.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === A.home)); quick(); };
+        const up = () => { f.querySelector('#v').innerHTML = cash(A.rent) + '<small>a month</small>'; f.querySelector('#r').max = P.max; f.querySelector('#r').value = A.rent; f.querySelector('#s').textContent = A.since; f.querySelector('#pay').style.visibility = A.home === 'pay' ? '' : 'hidden'; f.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === A.home)); quick(); };
         f.querySelector('#r').oninput = (e) => { A.rent = +e.target.value; up(); };
         f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.rent = Math.max(0, Math.min(P.max, A.rent + +b.dataset.d)); press(); up(); });
         f.querySelectorAll('[data-s]').forEach((b) => b.onclick = () => { A.since = Math.max(16, Math.min(A.age, A.since + +b.dataset.s)); press(); up(); });
         f.querySelectorAll('[data-v]').forEach((b) => b.onclick = () => { A.home = b.dataset.v; press(); up(); }); up();
       }, after: () => (A.home === 'pay' && homeYears() * A.rent ? [`${cash(homeYears() * 12 * A.rent)}. And the tap still drips.`, 'disappointed'] : ['Free room, free fridge. Say thanks tonight.', 'sly']) },
-    { title: 'Hours a day on your phone?', html: () => picks(PHONE, A.phone), wire: (f) => choose(f, (v) => { A.phone = v; }), ok: () => A.phone !== null,
+    { title: 'Phone hours a day?', cls: 'drink', html: () => picks(PHONE, A.phone), wire: (f) => choose(f, (v) => { A.phone = v; }), ok: () => A.phone !== null,
       after: () => [phoneYears() >= 1 ? `${yrs(phoneYears())} years of screen. Now tap what’s yours. Twice for lots.` : 'Now tap what’s yours. Twice for lots.', 'deadpan'] },
     { title: 'What else goes through?', cls: 'bill', html: () => '<div class="tabs six" id="aisles"></div><div id="shelf"></div>', wire: wireShelf, go: () => { if (aisle < AISLES.length) { aisle++; ask(); return true; } return false; },
       after: () => { const n = Object.values(A.bill).filter(Boolean).length + A.own.length; return n > 14 ? [`${n} items. I’ll need more paper.`, 'realization'] : n ? ['I’ve seen worse. Not today, though.', 'sly'] : ['Nothing? It’s just the two of us here.', 'sly']; } },
-    { title: 'Who do you keep meaning to call?', cls: 'call', html: () => `<p class="fine">A name is enough. You can leave it empty.</p><input type="text" id="name" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Name" placeholder="Name"><div class="names">${[MUM, 'Dad', 'Grandma', 'An old friend'].map((n) => `<button type="button" class="opt" data-n="${n}">${n}</button>`).join('')}</div>`,
+    { title: 'Who should you call?', cls: 'call', html: () => `<p class="fine">The one you keep meaning to. Or leave it empty.</p><input type="text" id="name" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Name" placeholder="Name"><div class="names">${[MUM, 'Dad', 'Grandma', 'An old friend'].map((n) => `<button type="button" class="opt" data-n="${n}">${n}</button>`).join('')}</div>`,
       wire(f) { const i = f.querySelector('#name'); i.value = A.name; i.oninput = () => { A.name = i.value.trim().slice(0, 14); }; f.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { i.value = A.name = b.dataset.n; press(); }); } },
   ];
   let aisle = 0;
@@ -306,11 +310,11 @@
 
   function ask() {
     const q = Q[step], f = $('form'), last = step === Q.length - 1; f.innerHTML = '';
-    f.append(h(`<fieldset class="${q.cls || ''}"><legend tabindex="-1">${q.title}</legend>${q.html()}</fieldset><div class="nav"><button type="button" class="key back" aria-label="Back">←</button>${q.go && aisle < AISLES.length ? '<button type="button" class="key done">Done</button>' : ''}<button class="key go">${last ? 'Print my life' : q.go && aisle < AISLES.length ? (aisle + 1 < AISLES.length ? AISLES[aisle + 1][0] : OWN) + ' →' : 'Next'}</button></div>`));
+    f.append(h(`<div class="q ${q.cls || ''}" role="group" aria-labelledby="qt"><h2 id="qt" tabindex="-1">${q.title}</h2><div class="body">${q.html()}</div></div><div class="nav"><button type="button" class="key back" aria-label="Back">←</button>${q.go && aisle < AISLES.length ? '<button type="button" class="key done">Done</button>' : ''}<button class="key go">${last ? 'Print my life' : q.go && aisle < AISLES.length ? (aisle + 1 < AISLES.length ? AISLES[aisle + 1][0] : OWN) + ' →' : 'Next'}</button></div>`));
     q.wire(f); f.querySelector('.go').disabled = !!(q.ok && !q.ok()); f.querySelector('.go').style.opacity = q.ok && !q.ok() ? 0.35 : 1;
     const fin = f.querySelector('.done'); if (fin) fin.onclick = () => { press(); next(); };
     f.querySelector('.back').onclick = () => { press(); if (q.go && aisle) { aisle--; ask(); } else if (step) { step--; ask(); } else { stage('intro'); } };
-    f.querySelector('legend').focus({ preventScroll: true }); scrollTo(0, 0);
+    f.querySelector('#qt').focus({ preventScroll: true }); scrollTo(0, 0);
   }
   function next() { const q = Q[step]; if (q.ok && !q.ok()) return; clearTimeout(choose.t); if (step === Q.length - 1) return print(); if (q.after) say(...q.after()); quick(); step++; ask(); }
   $('form').onsubmit = (e) => { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); press(); const q = Q[step]; if (q.go) { if (aisle >= AISLES.length) { if (addOwn()) return; } if (q.go()) return; } next(); };
