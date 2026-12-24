@@ -1,8 +1,8 @@
-// POST /api/e – stores one anonymous count (view or play_click) in the D1 database bound as STATS.
+// POST /api/e – stores one anonymous count (view, play_click or ios_interest) in the D1 database bound as STATS.
 // Stored: day (UTC), event, utm_source, utm_medium, utm_campaign, language, device type.
 // Not stored: IP address, full user agent, cookies or any identifier.
 const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|meta-externalagent|whatsapp|telegram|curl|wget|python|okhttp|java\//i;
-const EVENTS = new Set(['view', 'play_click']);
+const EVENTS = new Set(['view', 'play_click', 'ios_interest']);
 
 const clean = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60);
 
