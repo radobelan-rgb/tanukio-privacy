@@ -1,15 +1,16 @@
 // GET /api/stats – totals per day, campaign, device and event. Only counts, nothing personal.
-// Needs ?key= or X-Stats-Key header when STATS_KEY is set. Optional filters: ?from=2026-12-24&campaign=payday_boost
+// Needs the private key as ?key= or X-Stats-Key header. Optional filters: ?from=2026-12-24&campaign=payday_boost
 import { ensureTable } from './e.js';
+
+const KEY_SHA256 = '81ffbcef19470b8564c4e6ff7c3e1ed83b03ef9ac83769385cb8fa6fbb0d72cb';
 
 export async function onRequestGet({ request, env }) {
   if (!env.STATS) return Response.json({ error: 'STATS database is not bound' }, { status: 503 });
-  // Private once STATS_KEY is set in Cloudflare (Pages › Settings › Variables, type Secret).
-  if (env.STATS_KEY) {
-    const u = new URL(request.url);
-    const given = request.headers.get('X-Stats-Key') || u.searchParams.get('key') || '';
-    if (given !== env.STATS_KEY) return Response.json({ error: 'key' }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
-  }
+  // Private: needs the key (?key= or X-Stats-Key header). Only its SHA-256 is stored here.
+  const given = request.headers.get('X-Stats-Key') || new URL(request.url).searchParams.get('key') || '';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(given));
+  const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (hex !== KEY_SHA256) return Response.json({ error: 'key' }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
   await ensureTable(env.STATS);
   const url = new URL(request.url);
   const from = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('from') || '') ? url.searchParams.get('from') : '0000-00-00';
