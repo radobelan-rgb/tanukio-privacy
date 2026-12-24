@@ -26,7 +26,7 @@ globalThis.LIFE_ITEMS = [
     { id: 'hobby', t: 'Hobbies I quit', how: ['a couple', 'all of them'], f: [2, 11], u: ['abandoned hobby', 'abandoned hobbies'], p: [220, 200, 280], note: ['Has all the gear', 'The next one is different'] },
     { id: 'team', t: 'A football team', how: ['on TV', 'in the stands'], y: [1, 20], from: 14, u: ['match of my team', 'matches of my team'], p: [40, 38, 60], note: ['Shouted at a screen', 'Next season is ours'] },
   ]],
-  ['Vices', [
+  ['Sins', [
     { id: 'cig', t: 'Cigarettes', how: ['5 a day', '20 a day'], y: [1825, 7300], from: 18, cap: 40, u: ['cigarette', 'cigarettes'], p: [0.45, 0.8, 0.45], note: ['Only when drinking', 'Each one the last'] },
     { id: 'vape', t: 'Vapes', how: ['now and then', 'all day long'], y: [20, 100], from: 18, cap: 8, u: ['vape', 'vapes'], p: [10, 9, 16], note: ['Mango', 'Still mango'] },
     { id: 'beer', t: 'Pints', how: ['one a week', 'one a day'], y: [52, 365], from: 18, u: ['pint', 'pints'], p: [5, 5, 7], note: ['Just the one', '"Just the one", daily'] },
@@ -38,7 +38,7 @@ globalThis.LIFE_ITEMS = [
     { id: 'choc', t: 'Chocolate', how: ['2 bars a week', 'a bar a day'], y: [104, 365], from: 12, u: ['chocolate bar', 'chocolate bars'], p: [1.8, 1.6, 2.2], note: ['Said "one square"', 'Hidden from the family'] },
     { id: 'tattoo', t: 'Tattoos', how: ['one', 'six'], f: [1, 6], u: ['tattoo', 'tattoos'], p: [180, 160, 250], note: ['It had a meaning', 'Mum counted 2'] },
   ]],
-  ['Big', [
+  ['Pricey', [
     { id: 'car', t: 'Cars', how: ['one so far', 'three so far'], f: [1, 3], u: ['car', 'cars'], p: [12000, 11000, 20000], note: ['Smelled new for a week', 'Every one had a noise'] },
     { id: 'wedding', t: 'Weddings, mine', how: ['one', 'two'], l: ['1 wedding', '2 weddings'], f: [1, 1.5], p: [16000, 20000, 30000], note: ['Cake was dry', 'Second one half price'] },
     { id: 'divorce', t: 'Divorce', how: ['one', 'two'], f: [1, 2], u: ['divorce', 'divorces'], p: [5000, 5500, 10000], note: ['Kept the good pan', 'Loyalty card pending'] },

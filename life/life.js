@@ -21,7 +21,7 @@
   // Average years left at a given age, both sexes, rounded.
   const LEFT_EU = [[18, 64], [20, 62], [30, 52], [40, 42.5], [50, 33], [60, 24.5], [70, 16.5], [80, 9.5], [90, 4.5], [99, 2.5]];
   const LEFT_US = [[18, 61], [20, 59], [30, 50], [40, 41], [50, 32], [60, 23.5], [70, 16], [80, 9], [90, 4.5], [99, 2.5]];
-  const AISLES = globalThis.LIFE_ITEMS, OWN = 'Yours', DRINKS = { Coffee: ['coffee', 'coffees', [3.5, 3.6, 5]], Tea: ['tea', 'teas', [2.8, 2.8, 4]], 'Energy drink': ['energy drink', 'energy drinks', [2, 1.8, 3]], Cola: ['cola', 'colas', [2.2, 2, 2.5]] };
+  const AISLES = globalThis.LIFE_ITEMS, OWN = '+ Own', DRINKS = { Coffee: ['coffee', 'coffees', [3.5, 3.6, 5]], Tea: ['tea', 'teas', [2.8, 2.8, 4]], 'Energy drink': ['energy drink', 'energy drinks', [2, 1.8, 3]], Cola: ['cola', 'colas', [2.2, 2, 2.5]] };
 
   const fresh = () => ({ age: 30, cur: /^en-GB/i.test(lang) ? '£' : US ? '$' : '€', coffee: null, home: '', rent: null, since: null, phone: null, drink: 'Coffee', bill: {}, own: [], name: '' });
   let A = fresh(), step = 0, hideMoney = false;
@@ -275,8 +275,8 @@
         f.querySelectorAll('[data-v]').forEach((b) => b.onclick = () => { A.home = b.dataset.v; press(); up(); }); up();
       }, after: () => (A.home === 'pay' && homeYears() * A.rent ? [`${cash(homeYears() * 12 * A.rent)}. And the tap still drips.`, 'disappointed'] : ['Free room, free fridge. Say thanks tonight.', 'sly']) },
     { title: 'Phone hours a day?', cls: 'drink', html: () => picks(PHONE, A.phone), wire: (f) => choose(f, (v) => { A.phone = v; }), ok: () => A.phone !== null,
-      after: () => [phoneYears() >= 1 ? `${yrs(phoneYears())} years of screen. Now tap what’s yours. Twice for lots.` : 'Now tap what’s yours. Twice for lots.', 'deadpan'] },
-    { title: 'What else goes through?', cls: 'bill', html: () => '<div class="tabs six" id="aisles"></div><div id="shelf"></div>', wire: wireShelf, go: () => { if (aisle < AISLES.length) { aisle++; ask(); return true; } return false; },
+      after: () => [phoneYears() >= 1 ? `${yrs(phoneYears())} years on your phone. Now tap things you’ve had. Tap twice for a lot.` : 'Now tap things you’ve had. Tap twice for a lot.', 'deadpan'] },
+    { title: 'What’s in your life?', cls: 'bill', html: () => '<div class="tabs six" id="aisles"></div><div id="shelf"></div>', wire: wireShelf, go: () => { if (aisle < AISLES.length) { aisle++; ask(); return true; } return false; },
       after: () => { const n = Object.values(A.bill).filter(Boolean).length + A.own.length; return n > 14 ? [`${n} items. I’ll need more paper.`, 'realization'] : n ? ['I’ve seen worse. Not today, though.', 'sly'] : ['Nothing? It’s just the two of us here.', 'sly']; } },
     { title: 'Who should you call?', cls: 'call', html: () => `<p class="fine">The one you keep meaning to. Or leave it empty.</p><input type="text" id="name" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Name" placeholder="Name"><div class="names">${[MUM, 'Dad', 'Grandma', 'An old friend'].map((n) => `<button type="button" class="opt" data-n="${n}">${n}</button>`).join('')}</div>`,
       wire(f) { const i = f.querySelector('#name'); i.value = A.name; i.oninput = () => { A.name = i.value.trim().slice(0, 14); }; f.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { i.value = A.name = b.dataset.n; press(); }); } },
