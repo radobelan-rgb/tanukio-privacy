@@ -19,7 +19,8 @@
   const COFFEE = [['None', 0], ['A few a week', 3 / 7], ['One a day', 1], ['Two a day', 2], ['Three a day', 3], ['I am coffee', 5]];
   const PHONE = [['2 hours', 2], ['3 hours', 3], ['4 hours', 4], ['5 hours', 5], ['6 hours', 6], ['8 or more', 8]];
   // Average years left at a given age, both sexes, rounded.
-  const LEFT = [[16, 66], [20, 62], [30, 52], [40, 42.5], [50, 33], [60, 24.5], [70, 16.5], [80, 9.5], [90, 4.5], [99, 2.5]];
+  const LEFT_EU = [[18, 64], [20, 62], [30, 52], [40, 42.5], [50, 33], [60, 24.5], [70, 16.5], [80, 9.5], [90, 4.5], [99, 2.5]];
+  const LEFT_US = [[18, 61], [20, 59], [30, 50], [40, 41], [50, 32], [60, 23.5], [70, 16], [80, 9], [90, 4.5], [99, 2.5]];
   const BILL = {
     take: ['Takeaways', 'once a week', '3 times a week'], night: ['Nights out', 'twice a month', 'every weekend'],
     parcel: ['Online shopping', 'once a month', 'every week'], sub: ['Subscriptions', '4 of them', '9 of them'],
@@ -30,7 +31,7 @@
     kid: ['Kids', 'one', 'more than one'], pet: ['Pets', 'one', 'a few'],
   };
 
-  const fresh = () => ({ age: 30, cur: /^en-GB/i.test(lang) ? '£' : US ? '$' : '€', coffee: null, home: '', rent: null, since: 24, phone: null, bill: {}, name: '' });
+  const fresh = () => ({ age: 30, cur: /^en-GB/i.test(lang) ? '£' : US ? '$' : '€', coffee: null, home: '', rent: null, since: null, phone: null, bill: {}, name: '' });
   let A = fresh(), step = 0, hideMoney = false;
 
   const num = (n) => Math.round(n).toLocaleString('en-US');
@@ -39,10 +40,11 @@
   const yrs = (y) => (y < 10 ? y.toFixed(1) : num(y));
   const days = () => Math.floor(A.age * 365.25);
   const since = (from, cap = 99) => Math.max(0, Math.min(A.age - from, cap));
-  const yearsLeft = () => { for (let i = 1; i < LEFT.length; i++) if (A.age <= LEFT[i][0]) { const [a, y] = LEFT[i - 1], [b, z] = LEFT[i]; return y + (z - y) * (A.age - a) / (b - a); } return 2.5; };
+  const yearsLeft = () => { const LEFT = A.cur === '$' ? LEFT_US : LEFT_EU; for (let i = 1; i < LEFT.length; i++) if (A.age <= LEFT[i][0]) { const [a, y] = LEFT[i - 1], [b, z] = LEFT[i]; return y + (z - y) * (A.age - a) / (b - a); } return 2.5; };
   const coffees = () => Math.round(since(16) * 365 * (A.coffee || 0));
   const phoneYears = () => since(12, YEAR - 2012) * (A.phone || 0) / 24;
-  const homeYears = () => Math.max(0, A.age - A.since);
+  const homeYears = () => Math.max(1, A.age - A.since);
+  const adult = (cap) => Math.max(1, since(18, cap));
 
   // ---------- the receipt: one list of lines, used by the page and by the pictures ----------
   // k: kind, l: left, r: right (text), m: money amount, n: note, free: costs nothing, w: weight for the short picture
@@ -60,9 +62,9 @@
       free("1 room at parents'", 'Tab still open', 8);
     }
     if (B.car) pay(B.car > 1 ? '3 cars' : '1 car', P.car * (B.car > 1 ? 3 : 1), 'Smelled new for a week', 4);
-    if (B.take) { const n = since(18) * 52 * (B.take > 1 ? 3 : 1); if (n) pay(num(n) + ' takeaways', n * P.take, '"Just this once"', 7); }
-    if (B.night) { const n = since(18, 20) * (B.night > 1 ? 52 : 24); if (n) pay(num(n) + ' nights out', n * P.night, 'Some of them remembered', 7); }
-    if (B.cig) { const n = since(18) * 365 * (B.cig > 1 ? 20 : 5); if (n) pay(num(n) + ' cigarettes', n * P.cig, 'Each one the last', 7); }
+    if (B.take) { const n = adult(40) * 52 * (B.take > 1 ? 3 : 1); if (n) pay(num(n) + ' takeaways', n * P.take, '"Just this once"', 7); }
+    if (B.night) { const n = adult(20) * (B.night > 1 ? 52 : 24); if (n) pay(num(n) + ' nights out', n * P.night, 'Some of them remembered', 7); }
+    if (B.cig) { const n = adult(40) * 365 * (B.cig > 1 ? 20 : 5); if (n) pay(num(n) + ' cigarettes', n * P.cig, 'Each one the last', 7); }
     if (B.sub) { const y = since(16, YEAR - 2014), n = B.sub > 1 ? 9 : 4; if (y) pay(n + ' subscriptions', y * 12 * n * P.sub, 'In use: 2', 6); }
     if (B.parcel) { const n = since(16, YEAR - 2012) * (B.parcel > 1 ? 52 : 12); if (n) pay(num(n) + ' parcels', n * P.parcel, 'It was on sale', 6); }
     if (B.gym) pay((B.gym > 1 ? 60 : 12) + ' months of gym', (B.gym > 1 ? 60 : 12) * P.gym, 'Used 4 times', 7);
@@ -87,7 +89,7 @@
       { k: 'p', l: 'Served by Tanuki', r: 'Customer, ' + A.age }, { k: 'rule' });
     L.push(...items, { k: 'rule' }, { k: 't', l: 'Total so far', m: total }, { k: 'p', l: 'Paid with', r: num(days()) + ' days' });
     const change = [{ k: 'gap' }, { k: 'rule' }, { k: 'big1', l: 'Change due' }, { k: 'huge', l: num(sat) }, { k: 'huge2', l: 'Saturdays' }];
-    if (lost) change.push({ k: 'p', l: 'At this rate, on phone', r: '−' + num(lost) }, { k: 'p', l: 'Left to spend', r: num(sat - lost) });
+    if (lost) change.push({ k: 'p', l: 'Awake, but on phone', r: '−' + num(lost) }, { k: 'p', l: 'Left to spend', r: num(sat - lost) });
     change.push({ k: 'big1', l: 'Please count your change before leaving the counter.' }, { k: 'rule' }, { k: 'bar' }, { k: 'c', l: 'tanukio.app/life' });
     return { lines: L, change, items, total, sat, lost };
   }
@@ -158,7 +160,8 @@
     if (kind === 'bill') {
       c.fillStyle = '#FFC629'; c.fillRect(0, 0, 1080, 1920);
       const keep = new Set([...d.items].sort((a, b) => b.w - a.w).slice(0, 8));
-      const lines = [d.lines[0], { k: 'c', l: 'One per customer. No refunds.' }, { k: 'rule' }, ...d.items.filter((i) => keep.has(i)), { k: 'rule' }, { k: 't', l: 'Total so far', m: d.total },
+      const rest = d.items.filter((i) => !keep.has(i)), more = { k: 'r', l: '+ ' + rows(rest.length, 'more line', 'more lines'), m: rest.reduce((a, i) => a + (i.m || 0), 0) };
+      const lines = [d.lines[0], { k: 'c', l: 'One per customer. No refunds.' }, { k: 'rule' }, ...d.items.filter((i) => keep.has(i)), more, { k: 'rule' }, { k: 't', l: 'Total so far', m: d.total },
         { k: 'p', l: 'Change due', r: num(d.sat) + ' Saturdays' }];
       let fs = 38; const W = 860; while (paint(c, lines, 0, 0, W, fs, true) > 1210) fs--;
       const h = paint(c, lines, 0, 0, W, fs, true) + fs * 2.6, y = Math.max(215, 1480 - h);
@@ -168,7 +171,7 @@
     } else {
       c.fillStyle = '#2B2440'; c.fillRect(0, 0, 1080, 1920);
       const lines = [{ k: 'big1', l: 'Change due' }, { k: 'huge', l: num(d.sat) }, { k: 'huge2', l: 'Saturdays' }, { k: 'rule' }];
-      if (d.lost) lines.push({ k: 'p', l: 'At this rate, on phone', r: '−' + num(d.lost) }, { k: 'p', l: 'Left to spend', r: num(d.sat - d.lost) }, { k: 'rule' });
+      if (d.lost) lines.push({ k: 'p', l: 'Awake, but on phone', r: '−' + num(d.lost) }, { k: 'p', l: 'Left to spend', r: num(d.sat - d.lost) }, { k: 'rule' });
       if (A.name) lines.push({ k: 'r', l: '1 call to ' + A.name, m: 0, n: 'Paid. Not collected', free: true });
       lines.push({ k: 'big1', l: 'Please count your change before leaving the counter.' });
       const h = paint(c, lines, 0, 0, 860, 42, true) + 42 * 2.6, y = 1390 - h;
@@ -250,18 +253,18 @@
   const picks = (list, value, cls = '') => `<div class="opts ${cls}">` + list.map(([l, v]) => `<button type="button" class="opt" data-v="${v}" aria-pressed="${v === value}">${l}</button>`).join('') + '</div>';
 
   const Q = [
-    { title: 'How old are you?', html: () => `<div class="big"><button type="button" class="step" data-d="-1" aria-label="One year younger">−</button><output id="v"></output><button type="button" class="step" data-d="1" aria-label="One year older">+</button></div><input type="range" id="r" min="16" max="99" aria-label="Age"><div class="row2"><span>I pay in</span><div class="cur">${['€', '£', '$'].map((c) => `<button type="button" class="opt" data-c="${c}">${c}</button>`).join('')}</div></div>`,
+    { title: 'How old are you?', html: () => `<div class="big"><button type="button" class="step" data-d="-1" aria-label="One year younger">−</button><output id="v"></output><button type="button" class="step" data-d="1" aria-label="One year older">+</button></div><input type="range" id="r" min="18" max="99" aria-label="Age"><div class="row2"><span>I pay in</span><div class="cur">${['€', '£', '$'].map((c) => `<button type="button" class="opt" data-c="${c}">${c}</button>`).join('')}</div></div>`,
       wire(f) {
         const up = () => { f.querySelector('#v').textContent = A.age; f.querySelector('#r').value = A.age; f.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === A.cur)); };
         f.querySelector('#r').oninput = (e) => { A.age = +e.target.value; up(); };
-        f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.age = Math.max(16, Math.min(99, A.age + +b.dataset.d)); press(); up(); });
+        f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.age = Math.max(18, Math.min(99, A.age + +b.dataset.d)); press(); up(); });
         f.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { A.cur = b.dataset.c; A.rent = null; press(); up(); }); up();
       }, after: () => [`${num(days())} days old. No warranty left.`, 'confident'] },
     { title: 'Coffees you buy?', html: () => picks(COFFEE, A.coffee), wire: (f) => choose(f, (v) => { A.coffee = v; }), ok: () => A.coffee !== null,
-      after: () => { const n = coffees(), tubs = Math.round(n * 0.25 / 150); return n ? [`${num(n)} coffees. That is ${tubs > 1 ? tubs + ' bathtubs' : 'one bathtub'} full.`, 'realization'] : ['No coffee. I don’t trust you, but fine.', 'sly']; } },
+      after: () => { const n = coffees(), tubs = Math.round(n * 0.25 / 150); return n ? [n < 600 ? `${num(n)} coffees. Not even one bathtub. Yet.` : `${num(n)} coffees. That is ${tubs > 1 ? tubs + ' bathtubs' : 'one bathtub'} full.`, 'realization'] : ['No coffee. I don’t trust you, but fine.', 'sly']; } },
     { title: 'Rent or mortgage?', html: () => `<div class="opts"><button type="button" class="opt" data-v="pay">I pay for it</button><button type="button" class="opt" data-v="parents">I’m at my parents’</button></div><div id="pay" style="margin-top:16px"><div class="big"><button type="button" class="step" data-d="-50" aria-label="Less">−</button><output class="money" id="v"></output><button type="button" class="step" data-d="50" aria-label="More">+</button></div><input type="range" id="r" min="0" step="50" aria-label="Your share of rent or mortgage per month"><div class="row2"><span>Paying since age</span><div class="mini"><button type="button" class="step" data-s="-1" aria-label="Earlier">−</button><output id="s"></output><button type="button" class="step" data-s="1" aria-label="Later">+</button></div></div></div>`,
       wire(f) {
-        const P = CUR[A.cur]; A.home = A.home || 'pay'; if (A.rent === null) A.rent = P.rent; A.since = Math.min(A.since, A.age);
+        const P = CUR[A.cur]; A.home = A.home || 'pay'; if (A.rent === null) A.rent = P.rent; A.since = Math.min(A.since || Math.min(24, A.age - 1), A.age);
         const up = () => { f.querySelector('#v').innerHTML = cash(A.rent) + '<small>a month</small>'; f.querySelector('#r').max = P.max; f.querySelector('#r').value = A.rent; f.querySelector('#s').textContent = A.since; f.querySelector('#pay').hidden = A.home !== 'pay'; f.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === A.home)); quick(); };
         f.querySelector('#r').oninput = (e) => { A.rent = +e.target.value; up(); };
         f.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { A.rent = Math.max(0, Math.min(P.max, A.rent + +b.dataset.d)); press(); up(); });
@@ -331,12 +334,12 @@
     body.classList.add('dusk'); stage('done'); scrollTo(0, 0); zip(0.25); $('doneh').focus({ preventScroll: true });
     $('callbox').hidden = !A.name; const friend = /^an old friend$/i.test(A.name), who = friend ? 'your old friend' : A.name;
     $('callh').textContent = `Now call ${who}.`; $('callbtn').textContent = 'Or start with a text';
-    $('callbtn').href = 'sms:?&body=' + encodeURIComponent('I just printed my life as a receipt and you’re on it. Can I call you?');
-    maths(); card('bill');
+    $('callbtn').href = 'sms:?&body=' + encodeURIComponent('I just printed my life as a receipt and you’re on it. Can I call you? (tanukio.app/life)');
+    maths(); card('change');
   }
 
   // ---------- sharing ----------
-  let kind = 'bill', file = null, cardUrl = '';
+  let kind = 'change', file = null, cardUrl = '';
   async function card(k) {
     kind = k; file = null; $('sharemsg').textContent = ''; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.card === k)); document.querySelector('.card').classList.toggle('tall', k === 'full');
     try { await Promise.all([document.fonts.load('40px Dela'), document.fonts.load('40px Departure')]); } catch (e) { /* draw with the fallback font */ }
@@ -347,7 +350,7 @@
   $('tabs').onclick = (e) => { const k = e.target.dataset.card; if (k) card(k); };
   $('hide').onchange = (e) => { hideMoney = e.target.checked; card(kind); };
   $('share').onclick = async () => {
-    if (!file) return; track('life_share'); const msg = $('sharemsg'), text = 'Print yours: tanukio.app/life';
+    if (!file) return; track('life_share'); const msg = $('sharemsg'), text = `I have ${num(build().sat)} Saturdays left. Yours? tanukio.app/life`;
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     // Browsers inside Instagram, TikTok or Facebook can't share or download files, but a long press or a screenshot works.
     if (/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Threads|Barcelona|; wv\)/i.test(navigator.userAgent)) { msg.textContent = 'Press and hold the picture to save it. If nothing happens, take a screenshot.'; document.querySelector('.card').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); return; }
@@ -358,11 +361,11 @@
     const P = CUR[A.cur], c = A.cur, li = [
       'It’s an estimate at today’s prices, not your accounts. Items marked ' + c + '0.00 are not in the total.',
       `Coffee ${c}${P.coffee.toFixed(2)} since age 16. Weekly shop ${c}${P.shop} for as long as you’ve paid for home.`,
-      `Takeaway ${c}${P.take} since 18. Night out ${c}${P.night}, for 20 years at most. Cigarette ${c}${P.cig.toFixed(2)} since 18.`,
+      `Takeaway ${c}${P.take} and cigarette ${c}${P.cig.toFixed(2)} since 18, for 40 years at most. Night out ${c}${P.night}, for 20.`,
       `Subscription ${c}${P.sub} a month since 2014. Parcel ${c}${P.parcel} since 2012. Gym ${c}${P.gym} a month. Car ${c}${num(P.car)}. Wedding ${c}${num(P.wedding)}.`,
       'Phone time counts from age 12, or from 2012. Sleep is a third of your life.',
-      'Saturdays left come from rounded European averages for your age. Nobody knows your real number, me included.',
-      '“On phone” takes your daily hours out of 16 waking hours.',
+      'Saturdays left come from rounded averages for your age (US if you pay in $, otherwise EU). Nobody knows your real number, me included.',
+      '“Awake, but on phone” takes your daily hours out of 16 waking hours.',
       'We count that a receipt was printed or shared. We never see what is on it.'];
     $('maths').innerHTML = '<ul>' + li.map((x) => `<li>${x}</li>`).join('') + '</ul>';
   }
