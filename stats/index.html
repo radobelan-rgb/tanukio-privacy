@@ -47,7 +47,7 @@
   <div id="out"><p class="note">Načítavam…</p></div>
 
   <footer>
-    <p>Ako čítať: <b>Návšteva</b> = niekto otvoril web (každé otvorenie stránky sa ráta zvlášť, aj tvoje vlastné). <b>Klik na Google Play</b> = stlačil tlačidlo na stiahnutie. Či appku naozaj nainštaloval, ukáže až Play Console o pár dní.</p>
+    <p>Ako čítať: <b>Návšteva</b> = niekto otvoril web (každé otvorenie stránky sa ráta zvlášť, aj tvoje vlastné). <b>Klik na Google Play</b> = stlačil tlačidlo na stiahnutie. <b>Chce appku na iPhone</b> = človek s iPhonom stlačil „Chcem ho na iPhone“ (každý najviac raz za návštevu). Či appku naozaj nainštaloval, ukáže až Play Console o pár dní.</p>
     <p>Dni sa počítajú podľa svetového času (UTC), teda o hodinu skôr ako na Slovensku. Roboty sa nepočítajú. Neukladajú sa žiadne osobné údaje, len súčty.</p>
     <p id="gen"></p>
   </footer>
@@ -109,8 +109,8 @@
     var m = {};
     rows.forEach(function (r) {
       var k = keyFn(r);
-      m[k] = m[k] || { v: 0, c: 0 };
-      if (r.event === 'view') m[k].v += r.n; else if (r.event === 'play_click') m[k].c += r.n;
+      m[k] = m[k] || { v: 0, c: 0, i: 0 };
+      if (r.event === 'view') m[k].v += r.n; else if (r.event === 'play_click') m[k].c += r.n; else if (r.event === 'ios_interest') m[k].i += r.n;
     });
     return m;
   }
@@ -122,12 +122,14 @@
     if (days !== 'all') { var d = new Date(); d.setUTCDate(d.getUTCDate() - +days); from = isoDay(d); }
     rows = rows.filter(function (r) { return r.day >= from && r.campaign !== 'launch_check'; });
 
-    var all = group(rows, function () { return 'x'; }).x || { v: 0, c: 0 };
+    var all = group(rows, function () { return 'x'; }).x || { v: 0, c: 0, i: 0 };
     var ad = group(rows.filter(function (r) { return r.medium === 'paid'; }), function () { return 'x'; }).x || { v: 0, c: 0 };
     var cards = el('div', null, 'cards');
     cards.appendChild(card(all.v, 'Návštev webu', 'zo všetkých zdrojov'));
     cards.appendChild(card(all.c, 'Klikov na Google Play', pct(all.c, all.v) + ' návštev kliklo'));
     cards.appendChild(card(ad.v, 'Návštev z platenej reklamy', ad.c + ' z nich kliklo na Google Play'));
+    var iosV = (group(rows.filter(function (r) { return r.device === 'ios'; }), function () { return 'x'; }).x || { v: 0 }).v;
+    cards.appendChild(card(all.i, 'Chce appku na iPhone', 'stlačili „Chcem ho na iPhone“ (z ' + iosV + ' návštev z iPhonu)'));
     out.appendChild(cards);
 
     var bySrc = group(rows, label);
@@ -136,13 +138,13 @@
         .sort(function (a, b) { return b[1] - a[1]; })));
 
     var byDev = group(rows, function (r) { return DEVICES[r.device] || DEVICES.other; });
-    out.appendChild(table('Na akom zariadení', 'Tanukio je len pre Android, takže návštevy z iPhonu na stiahnutie nevedú.', ['Zariadenie', 'Návštevy', 'Kliky na Play'],
-      Object.keys(byDev).map(function (k) { return [k, byDev[k].v, byDev[k].c]; })
+    out.appendChild(table('Na akom zariadení', 'Tanukio je len pre Android. Na iPhone web namiesto tlačidla Play ukazuje „Chcem ho na iPhone“, tak meriame, či by sa verzia pre iPhone oplatila.', ['Zariadenie', 'Návštevy', 'Kliky na Play', 'Chcú na iPhone'],
+      Object.keys(byDev).map(function (k) { return [k, byDev[k].v, byDev[k].c, byDev[k].i]; })
         .sort(function (a, b) { return b[1] - a[1]; })));
 
     var byDay = group(rows, function (r) { return r.day; });
-    out.appendChild(table('Po dňoch', null, ['Deň', 'Návštevy', 'Kliky na Play'],
-      Object.keys(byDay).sort().reverse().map(function (k) { return [skDate(k), byDay[k].v, byDay[k].c]; })));
+    out.appendChild(table('Po dňoch', null, ['Deň', 'Návštevy', 'Kliky na Play', 'Chcú na iPhone'],
+      Object.keys(byDay).sort().reverse().map(function (k) { return [skDate(k), byDay[k].v, byDay[k].c, byDay[k].i]; })));
   }
 
   var data = null, current = '7';
@@ -153,8 +155,17 @@
     if (data) render(data, current);
   });
 
-  fetch('/api/stats', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+  var m = location.hash.match(/k=([^&]+)/);
+  if (m) { try { localStorage.setItem('tanukioStatsKey', decodeURIComponent(m[1])); } catch (e) {} }
+  var key = '';
+  try { key = localStorage.getItem('tanukioStatsKey') || ''; } catch (e) {}
+  if (!key && m) key = decodeURIComponent(m[1]);
+
+  fetch('/api/stats', { cache: 'no-store', headers: key ? { 'X-Stats-Key': key } : {} })
+    .then(function (r) {
+      if (r.status === 401) throw new Error('chýba kľúč – otvor stránku cez svoj uložený odkaz');
+      return r.json();
+    })
     .then(function (j) {
       if (!j.rows) throw new Error(j.error || 'bez údajov');
       data = j.rows;
